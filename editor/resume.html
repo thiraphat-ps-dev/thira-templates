@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แก้เรซูเม่</title>
+<style>
+@font-face{font-family:"Thira Sans";src:url(%THIRA_SANS%) format("woff2");font-weight:100 700;font-display:swap}
+%CORE_CSS%.mon{display:grid;grid-template-columns:1fr 92px;gap:6px}.to{display:grid;gap:10px}fieldset{border:0;margin:0;padding:0;display:grid;gap:3px;font-size:14px;font-weight:500}legend{padding:0;margin-bottom:3px}#pages{font-weight:600;font-size:15px;padding:0 6px}#pages.over{color:var(--bad)}@media(max-width:860px){#pages{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>แก้เรซูเม่</h1>
+  <button id="undo" aria-label="ย้อนกลับ" title="ย้อนกลับ (Ctrl+Z)">ย้อน</button>
+  <button id="redo" aria-label="ทำซ้ำ" title="ทำซ้ำ (Ctrl+Y)">ทำซ้ำ</button>
+  <div class="seg" id="size" role="group" aria-label="ขนาดจอ"><button data-v="desk" aria-pressed="true">จอคอม</button><button data-v="phone" aria-pressed="false">มือถือ</button></div>
+  <span id="pages" role="status"></span>
+  <button class="main" id="get">ดาวน์โหลด</button>
+</header>
+<form id="panel" autocomplete="off" aria-label="ข้อมูลเรซูเม่"></form>
+<main id="stage"><iframe id="view" title="ตัวอย่างเรซูเม่"></iframe><p id="tip"><span>คลิกข้อความบนเรซูเม่เพื่อแก้ได้เลย ใส่ *ดาว* ครอบคำเพื่อทำตัวหนา</span><button>เข้าใจแล้ว</button></p></main>
+<div id="tabs" class="seg" role="group" aria-label="มุมมอง"><button data-v="edit" aria-pressed="true">แก้ไข</button><button data-v="see" aria-pressed="false">ดูตัวอย่าง</button></div>
+<dialog id="dl" aria-labelledby="dlh">
+  <h2 id="dlh">ดาวน์โหลด</h2><div id="warn"></div>
+  <div class="outs">
+    <button data-out="pdf">PDF<small>ใช้สมัครงาน หน้าต่างพิมพ์จะเปิดขึ้น เลือก "บันทึกเป็น PDF"</small></button>
+    <button data-out="png">ภาพ (PNG)<small>สำหรับส่งในแชตหรือแปะในฟอร์ม</small></button>
+    <button data-out="html">ไฟล์งาน (HTML)<small>วางเป็นหน้าเว็บได้ และเปิดกลับมาแก้ต่อที่นี่ได้</small></button>
+  </div>
+  <p id="say" role="status"></p><button id="close">ปิด</button>
+</dialog>
+<input type="file" id="pic" accept="image/*" hidden><input type="file" id="work" accept=".html,text/html" hidden>
+<script type="application/json" id="tpl">%TEMPLATE%</script>
+<script type="application/json" id="def">%DATA%</script>
+<script>
+{
+%CORE_JS%
+
+const BASE = { main:'#2a3ee0', pop:'#ff6b4a' };
+const PALS = [['น้ำเงินสด', null], ['เขียวขวด', { main:'#0f5c4a', pop:'#ffb52e' }], ['แดงไวน์', { main:'#8a1538', pop:'#ffa07a' }], ['ม่วง', { main:'#5a2ca0', pop:'#ffc233' }], ['ฟ้าเข้ม', { main:'#0b6a8f', pop:'#ff7a59' }], ['ดำ', { main:'#22252b', pop:'#e8452c' }]];
+const MON = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const HEAD = { work:'หัวข้อประสบการณ์', skills:'หัวข้อทักษะ', study:'หัวข้อการศึกษา' };
+const ym = v => /^(19[4-9]\d|20\d\d|21\d\d)-(0[1-9]|1[0-2])$/.test(v);
+const thisMonth = () => new Date(Date.now() + 252e5).toISOString().slice(0, 7);
+const span = j => { const from = ym(j?.from) ? j.from : '2020-01', to = ym(j?.to) && j.to >= from ? j.to : ''; return { from: from > thisMonth() ? thisMonth() : from, to }; };
+function clean(x) {
+  const d = SAMPLE; x = x && typeof x === 'object' ? x : {};
+  const pair = v => [str(v?.[0]), str(v?.[1])];
+  return {
+    name: str(x.name, d.name), role: str(x.role), about: str(x.about), contact: list(x.contact, d.contact, pair),
+    colors: pickColors(x.colors, BASE), photo: photoOk(x.photo), showFace: x.showFace !== false, showScale: x.showScale !== false, era: x.era === 'ce' ? 'ce' : 'be',
+    work: list(x.work, d.work, j => ({ ...span(j), role: str(j?.role), at: str(j?.at), short: str(j?.short), points: list(j?.points, [], p => str(p)) })),
+    study: list(x.study, d.study, j => ({ ...span(j), role: str(j?.role), at: str(j?.at), short: str(j?.short), note: str(j?.note) })),
+    skills: list(x.skills, d.skills, pair), more: { title: str(x.more?.title, d.more.title), items: list(x.more?.items, d.more.items, pair) },
+    headings: Object.fromEntries(Object.keys(HEAD).map(k => [k, str(x.headings?.[k], d.headings[k])])), note: str(x.note),
+  };
+}
+const fresh = () => { const d = clean(SAMPLE); d.note = ''; d.work.forEach(j => j.short = ''); return d; };
+
+const off = () => S.era === 'be' ? 543 : 0;
+const month = (p, label, none) => { const v = at(p) || '', [y, m] = v.split('-'); return `<fieldset ${none ? 'disabled' : ''}><legend>${label}</legend><div class="mon"><select data-mon="${p}" data-p="${p}" aria-label="${label} เดือน">${none ? '<option>ปัจจุบัน</option>' : MON.map((t, i) => `<option value="${i + 1}" ${+m === i + 1 ? 'selected' : ''}>${t}</option>`).join('')}</select><input data-yr="${p}" inputmode="numeric" maxlength="4" aria-label="${label} ปี" value="${none ? '' : +y + off()}"></div></fieldset>`; };
+const dates = (p, j, t) => `<div class="to">${month(p + '.from', 'เริ่ม')}${month(p + '.to', 'ถึง', !j.to)}</div><label class="check"><input type="checkbox" data-still="${p}" ${j.to ? '' : 'checked'}>${t}</label><p class="err" data-err="${p}" role="alert" hidden></p>`;
+const rows = (p, l, a, b, w = 104) => l.map((x, i) => `<div class="row">${inp(`${p}.${i}.0`, a).replace('class=""', `style="flex:0 0 ${w}px"`)}${inp(`${p}.${i}.1`, b)}${btn(`del ${p} ${i}`, 'ลบ', 0, 'ลบ ' + esc(x[0]))}</div>`).join('');
+const flag = (k, t) => `<label class="check"><input type="checkbox" data-flag="${k}" ${S[k] ? 'checked' : ''}>${t}</label>`;
+const SECS = {
+  me: ['ชื่อและติดต่อ', () => inp('name', 'ชื่อ นามสกุล') + inp('role', 'ตำแหน่งที่ทำหรือสมัคร') + area('about', 'แนะนำตัวสั้นๆ') + rows('contact', S.contact, 'ช่องทาง', 'ข้อมูล', 84) + btn('add contact', 'เพิ่มช่องทาง', S.contact.length > 5)],
+  photo: ['รูปถ่าย', () => flag('showFace', 'แสดงช่องรูป') + `<div class="row"><button type="button" data-act="pic" data-p="photo">${S.photo ? 'เปลี่ยนรูป' : 'ใส่รูปถ่าย'}</button>${S.photo ? btn('nopic', 'เอารูปออก') : ''}</div>` + (S.photo ? '' : '<p class="hint">ถ้ายังไม่ใส่รูป จะเป็นภาพวาดตัวอย่าง ปิดช่องรูปได้ถ้าไม่ใช้</p>')],
+  work: ['ประสบการณ์ทำงาน', () => S.work.map((j, i) => `<div class="card">${head('งานที่ ' + (i + 1), 'work', i, S.work.length)}${inp(`work.${i}.role`, 'ตำแหน่ง')}${inp(`work.${i}.at`, 'ที่ทำงาน')}${dates('work.' + i, j, 'ยังทำอยู่')}<p class="hint">ผลงาน ใส่ *ดาว* ครอบคำเพื่อทำตัวหนา</p>${j.points.map((_, k) => `<div class="row"><label><span hidden>ผลงาน ${k + 1}</span><textarea data-p="work.${i}.points.${k}" rows="2" aria-label="ผลงาน ${k + 1}">${esc(j.points[k])}</textarea></label>${btn(`del work.${i}.points ${k}`, 'ลบ', 0, 'ลบผลงาน ' + (k + 1))}</div>`).join('')}${btn(`add work.${i}.points`, 'เพิ่มผลงาน')}${inp(`work.${i}.short`, 'ชื่อย่อบนเส้นเวลา (ไม่ใส่ก็ได้)', { ph: j.role })}</div>`).join('') + btn('add work', 'เพิ่มงาน')],
+  study: ['การศึกษา', () => S.study.map((j, i) => `<div class="card">${head('ที่เรียน ' + (i + 1), 'study', i, S.study.length)}${inp(`study.${i}.role`, 'วุฒิและสาขา')}${inp(`study.${i}.at`, 'สถาบัน')}${dates('study.' + i, j, 'ยังเรียนอยู่')}${inp(`study.${i}.note`, 'เพิ่มเติม เช่น เกรดเฉลี่ย')}${inp(`study.${i}.short`, 'ชื่อย่อบนเส้นเวลา (ไม่ใส่ก็ได้)', { ph: j.role })}</div>`).join('') + btn('add study', 'เพิ่มที่เรียน')],
+  skills: ['ทักษะ', () => rows('skills', S.skills, 'กลุ่ม', 'ทักษะ') + btn('add skills', 'เพิ่มกลุ่ม')],
+  more: ['อบรมและอื่นๆ', () => inp('more.title', 'หัวข้อ') + rows('more.items', S.more.items, 'เรื่อง', 'รายละเอียด', 150) + btn('add more.items', 'เพิ่มแถว')],
+  look: ['สีและรูปแบบ', () => palettes(PALS, BASE, [['main','สีหลัก'],['pop','สีเน้น']]) + flag('showScale', 'แสดงเส้นเวลา') + `<label>ปีที่แสดง<select data-era><option value="be" ${S.era === 'be' ? 'selected' : ''}>พ.ศ.</option><option value="ce" ${S.era === 'ce' ? 'selected' : ''}>ค.ศ.</option></select></label>` + Object.keys(HEAD).map(k => inp('headings.' + k, HEAD[k])).join('')],
+  file: FILE_SEC,
+};
+const NEW = { contact: () => ['LINE', ''], work: () => ({ from: thisMonth(), to: '', role: 'ตำแหน่งใหม่', at: 'ที่ทำงาน', short: '', points: [''] }), points: () => '', study: () => ({ from: '2015-06', to: '2018-03', role: 'วุฒิ', at: 'สถาบัน', short: '', note: '' }), skills: () => ['กลุ่มใหม่', ''], items: () => ['เรื่องใหม่', ''] };
+
+/* เดือนกับปี: พิมพ์ปี พ.ศ. หรือ ค.ศ. ก็ได้ */
+function setDate(p) {
+  const m = panel.querySelector(`[data-mon="${p}"]`).value, f = panel.querySelector(`[data-yr="${p}"]`), y = +f.value, own = p.replace(/\.\w+$/, ''), key = p.split('.').pop();
+  const v = `${y > 2400 ? y - 543 : y}-${String(m).padStart(2, '0')}`, j = { ...at(own), [key]: v }, err = panel.querySelector(`[data-err="${own}"]`);
+  const msg = !ym(v) ? 'ใส่ปีเป็นตัวเลข 4 หลัก' : v > thisMonth() ? 'วันที่อยู่ในอนาคต' : j.to && j.to < j.from ? 'วันที่จบต้องไม่มาก่อนวันที่เริ่ม' : '';
+  err.textContent = msg; err.hidden = !msg; f.setAttribute('aria-invalid', !!msg);
+  if (msg) return;
+  panel.querySelectorAll(`[data-yr^="${own}."]`).forEach(x => x.setAttribute('aria-invalid', false));
+  if (at(p) !== v) { mark(p); put(p, v); push(); }
+}
+function pages() { const n = view.contentWindow.THIRA?.pages() || 0, e = $('pages'); e.textContent = n ? n + ' หน้า' : ''; e.className = n > 1 ? 'over' : ''; e.title = n > 1 ? 'ตัดเนื้อหาลงถ้าอยากได้หน้าเดียว' : ''; }
+const cfg = {
+  key: 'thira-templates:resume', width: 900, photoMax: 900, base: BASE, pals: PALS, clean, fresh, secs: SECS, neu: NEW,
+  mine: d => Array.isArray(d.work) && Array.isArray(d.contact),
+  form() { const c = S.colors || BASE; $('cerr').textContent = ratio(c.main, '#ffffff') < 4.5 ? 'สีหลักอ่อนไป ตัวหนังสือจะอ่านยาก' : ''; },
+  shown: pages, sized: pages,
+  gotPhoto() { S.showFace = true; },
+  input(f, d) {
+    if (d.mon || d.yr) { setDate(d.mon || d.yr); return true; }
+    if (d.still) { mark(); const j = at(d.still); j.to = f.checked ? '' : thisMonth(); form(); panel.querySelector(`[data-still="${d.still}"]`).focus(); push(); return true; }
+    if (d.flag) { mark(); S[d.flag] = f.checked; push(); return true; }
+    if ('era' in d) { mark(); S.era = f.value; form(); panel.querySelector('[data-era]').focus(); push(); return true; }
+  },
+  /* ออกจากช่องวันที่: ค่าที่ใช้ไม่ได้กลับเป็นค่าเดิม */
+  blur(f, d, e) {
+    if (!d.yr || !at(d.yr)) return; const own = d.yr.replace(/\.\w+$/, ''), to = e.relatedTarget?.dataset, next = to?.yr || to?.mon || '';
+    if (f.getAttribute('aria-invalid') !== 'true') f.value = +at(d.yr).slice(0, 4) + off();
+    else if (!next.startsWith(own + '.')) setTimeout(form, 1500);
+  },
+  bake: h => h.replace(/<title>[^<]*/, () => '<title>เรซูเม่ ' + esc(S.name)),
+  outs: {
+    pdf: () => print(1000, 'sheet'),
+    png: async () => { await png(1000, 'sheet', 'เรซูเม่-' + file('', 'ของฉัน')[0] + '.png', { crop: 794, of: '#cv' }); return 'ได้ภาพเรซูเม่แล้ว'; },
+    html: async () => { give(new Blob([page()], { type: 'text/html' }), 'เรซูเม่-' + file('', 'ของฉัน')[0] + '.html'); return 'ได้ไฟล์งานแล้ว'; },
+  },
+  warn() {
+    const same = (a, b) => JSON.stringify(a) === JSON.stringify(b), left = [];
+    if (S.name === SAMPLE.name) left.push('ชื่อ');
+    S.contact.forEach(c => { if (c[1] && SAMPLE.contact.some(x => x[1] === c[1])) left.push(c[0]); });
+    if (S.about === SAMPLE.about) left.push('แนะนำตัว');
+    if (S.work.some(j => SAMPLE.work.some(x => x.at === j.at))) left.push('ประสบการณ์ทำงาน');
+    if (S.study.some(j => SAMPLE.study.some(x => x.at === j.at))) left.push('การศึกษา');
+    if (same(S.skills, SAMPLE.skills)) left.push('ทักษะ'); if (same(S.more.items, SAMPLE.more.items)) left.push(S.more.title);
+    if (S.showFace && !S.photo) left.push('รูปถ่าย');
+    return left.length ? 'ยังเป็นข้อมูลตัวอย่าง: ' + left.join(', ') : '';
+  },
+};
+boot();
+}
+</script>
+</body>
+</html>

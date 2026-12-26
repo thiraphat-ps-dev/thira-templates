@@ -38,7 +38,7 @@ input[aria-invalid=true]{border-color:var(--bad)}
 .card>header button,.mini{min-height:36px;padding:2px 10px;font-size:14px}
 .pals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pals button{padding:6px;font-size:14px}.pals i{display:flex;height:26px;border-radius:4px;overflow:hidden;margin-bottom:3px}.pals b{flex:1}
 .pals [aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
-.cols5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.cols5 label{text-align:center}
+.cols{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.cols label{text-align:center}
 #stage{position:relative;overflow:hidden}
 #stage iframe{position:absolute;top:0;left:50%;border:0;background:#fff;transform-origin:0 0}
 #stage.phone iframe{border-radius:18px;box-shadow:0 0 0 7px var(--ink)}
@@ -85,80 +85,51 @@ dialog h2{margin:0 0 6px;font-size:24px}
 <script type="application/json" id="def">{"name":"เช้าพอดี","address":"27 ถนนตลาดเก่า ตำบลในเมือง อำเภอเมือง","phone":"02-555-0127","mapUrl":"","links":[],"photo":"","colors":null,"show":{"stars":true,"bakes":true,"seats":true},"text":{"h1":"ประตูเปิดเมื่อไร กาแฟพร้อมเมื่อนั้น","intro":"ร้านกาแฟในตึกแถวหน้าตลาด ชงทีละแก้ว อบขนมเองวันละสามรอบ","stars":"สี่แก้วที่คนสั่งบ่อย","menu":"เมนูทั้งหมด","menuNote":"ราคาเป็นบาท เปลี่ยนเป็นนมโอ๊ตเพิ่ม 15 บาท นำแก้วมาเองลด 5 บาท","bakes":"ขนมออกจากเตาวันละสามรอบ","seats":"นั่งนานได้ ริมหน้าต่างมีปลั๊ก","visit":"แวะมาที่ร้าน","foot":"ชื่อร้าน ราคา และที่อยู่ในหน้านี้เป็นตัวอย่าง"},"seats":[["ที่นั่ง","ชั้นล่าง 14 ที่ ชั้นบน 18 ที่ โต๊ะใหญ่นั่งได้หกคน"],["ทำงาน","ไวไฟฟรี ปลั๊กที่เคาน์เตอร์หน้าต่างและทุกโต๊ะชั้นบน"],["จอดรถ","มอเตอร์ไซค์จอดหน้าร้าน รถยนต์จอดลานตลาด เดิน 3 นาที"],["สัตว์เลี้ยง","เข้าได้ที่ชั้นล่าง ใส่สายจูงด้วย แมวส้มเป็นเจ้าที่"]],"hours":[["07:00","18:00"],null,["06:30","17:00"],["06:30","17:00"],["06:30","17:00"],["06:30","17:00"],["07:00","18:00"]],"stars":[{"name":"เอสเย็น","price":60,"note":"เข้ม หวานมัน แบบร้านกาแฟไทย","layers":[["นมข้น","#f6e3bd",18],["กาแฟเข้ม","#6b3519",57],["นมสด","#fff6e6",25]]},{"name":"ส้มกาแฟ","price":85,"note":"น้ำส้มคั้นสดกับเอสเปรสโซสองช็อต","layers":[["น้ำส้ม","#ff9d1c",62],["เอสเปรสโซ","#4a2110",38]]},{"name":"ลาเต้เย็น","price":70,"note":"นมเยอะ กาแฟนุ่ม ไม่ใส่น้ำตาล","layers":[["นมสด","#fff4e2",60],["เอสเปรสโซ","#70391b",40]]},{"name":"ชาไทย","price":55,"note":"ชงจากใบชา ไม่ใช้ผงสำเร็จ","layers":[["ชาไทย","#e8641b",74],["นมสด","#fff1dc",26]]}],"menu":[{"title":"กาแฟ","cols":["ร้อน","เย็น"],"items":[["เอสเปรสโซ",50,null],["อเมริกาโน",55,60],["ลาเต้",65,70],["คาปูชิโน",65,70],["มอคค่า",70,75],["เอสเย็น",null,60],["ส้มกาแฟ",null,85]]},{"title":"ชาและอื่นๆ","cols":["ร้อน","เย็น"],"items":[["ชาไทย",50,55],["ชามะนาว",null,55],["มัทฉะลาเต้",75,80],["โกโก้",60,65],["นมสดน้ำผึ้ง",50,55],["น้ำส้มคั้น",null,65],["โซดาบ๊วย",null,55]]}],"bakes":[{"at":"07:00","name":"ขนมปังสังขยา","note":"สังขยาใบเตยกวนเอง ชิ้นละ 35 บาท","art":"toast"},{"at":"10:00","name":"บันเนยสด","note":"เนื้อนุ่ม หน้าเงา ชิ้นละ 40 บาท","art":"bun"},{"at":"13:30","name":"เค้กกล้วยหอม","note":"ใช้กล้วยสุกงอม ชิ้นละ 55 บาท","art":"cake"}]}</script>
 <script>
 {
+/* ส่วนกลางของตัวแก้ไขทุกเทมเพลต: แต่ละตัวตั้งค่า cfg แล้วเรียก boot()
+   cfg: key, clean(x), fresh(), secs{}, neu{}, width, photoMax, form(), shown(api), input(f,d), act(a,p,i), blur(f,d), jump(p), stage(frame), settled(doc), outs{}, warn() */
 const $ = id => document.getElementById(id);
 const FONT = document.styleSheets[0].cssRules[0].style.getPropertyValue('src').match(/data:[^"')]+/)[0];
 const TPL = JSON.parse($('tpl').textContent).replace('%THIRA_' + 'SANS%', () => FONT);
 const SAMPLE = JSON.parse($('def').textContent);
-const KEY = 'thira-templates:coffee-shop';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const copy = o => JSON.parse(JSON.stringify(o));
-const DAYS = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
-const BASE = { wall:'#f3a29b', door:'#0f4a40', yolk:'#ffc72e', red:'#d8352a', sky:'#a9dcea' };
-const PALS = [['ชมพูตลาด', null], ['ฟ้าทะเล', { wall:'#8cc7e0', door:'#17406d', yolk:'#ffd447', red:'#d63a2f', sky:'#ffd9c7' }], ['มะนาว', { wall:'#c9dc7a', door:'#1d5135', yolk:'#ffd52e', red:'#c93a1e', sky:'#bfe6ea' }],
-  ['ส้มอิฐ', { wall:'#f2a071', door:'#46291f', yolk:'#ffcf4a', red:'#b32d1f', sky:'#bfe0d8' }], ['ม่วงเผือก', { wall:'#c9b1e6', door:'#40286b', yolk:'#ffd34d', red:'#c42d52', sky:'#cfe6f5' }], ['ขาวดำแดง', { wall:'#e9e6df', door:'#26292b', yolk:'#ffd23d', red:'#cc2b22', sky:'#cfd9dd' }]];
-const LABEL = { h1:'พาดหัว', intro:'คำแนะนำร้าน', stars:'หัวข้อแก้วเด่น', menu:'หัวข้อเมนู', menuNote:'หมายเหตุใต้เมนู', bakes:'หัวข้อขนม', seats:'หัวข้อที่นั่ง', visit:'หัวข้อมาร้าน', foot:'ข้อความล่างสุด' };
-
-/* ข้อมูลจากไฟล์หรือเครื่อง: รับเฉพาะรูปแบบที่รู้จัก ที่เหลือใช้ค่าเดิม */
 const str = (v, d = '') => typeof v === 'string' ? v : typeof v === 'number' ? String(v) : d;
 const num = v => v === null || v === '' || !isFinite(v) ? null : +v;
-const hm = v => /^([01]\d|2[0-3]):[0-5]\d$/.test(v);
-/* รับ 7:00 7.00 0700 หรือ 7 แล้วเก็บเป็น 07:00 */
-const clock = v => { const m = String(v).trim().match(/^(\d{1,2})(?:[:.]?(\d{2}))?$/), t = m && m[1].padStart(2, '0') + ':' + (m[2] || '00'); return hm(t) ? t : ''; };
 const hex = v => /^#[0-9a-f]{6}$/i.test(v);
 const list = (v, d, f) => (Array.isArray(v) ? v : d).map(f);
-function clean(x) {
-  const d = SAMPLE; x = x && typeof x === 'object' ? x : {};
-  return {
-    name: str(x.name, d.name), address: str(x.address), phone: str(x.phone), mapUrl: str(x.mapUrl),
-    links: list(x.links, [], l => ({ label: str(l?.label), url: str(l?.url) })),
-    photo: /^data:image\/(jpeg|png|webp);base64,[\w+/=]+$/.test(x.photo) ? x.photo : '',
-    colors: x.colors && Object.keys(BASE).every(k => hex(x.colors[k])) ? Object.fromEntries(Object.keys(BASE).map(k => [k, x.colors[k]])) : null,
-    show: Object.fromEntries(['stars','bakes','seats'].map(k => [k, x.show?.[k] !== false])),
-    text: Object.fromEntries(Object.keys(d.text).map(k => [k, str(x.text?.[k], d.text[k])])),
-    seats: list(x.seats, d.seats, s => [str(s?.[0]), str(s?.[1])]),
-    hours: DAYS.map((_, i) => { const h = Array.isArray(x.hours) ? x.hours[i] : d.hours[i]; return Array.isArray(h) && hm(h[0]) && hm(h[1]) && h[0] < h[1] ? [h[0], h[1]] : null; }),
-    stars: list(x.stars, d.stars, g => ({ name: str(g?.name), price: num(g?.price) ?? 0, note: str(g?.note), layers: list(g?.layers, [], l => [str(l?.[0]), hex(l?.[1]) ? l[1] : '#6b3519', Math.max(1, num(l?.[2]) ?? 20)]) })).slice(0, 4),
-    menu: list(x.menu, d.menu, m => ({ title: str(m?.title), cols: [str(m?.cols?.[0], 'ร้อน'), str(m?.cols?.[1], 'เย็น')], items: list(m?.items, [], r => [str(r?.[0]), num(r?.[1] ?? null), num(r?.[2] ?? null)]) })),
-    bakes: list(x.bakes, d.bakes, b => ({ at: hm(b?.at) ? b.at : '09:00', name: str(b?.name), note: str(b?.note), art: ['toast','bun','cake'].includes(b?.art) ? b.art : 'bun' })),
-  };
-}
-const fresh = () => { const d = clean(SAMPLE); d.text.foot = ''; return d; };
-let S; try { const t = localStorage.getItem(KEY); S = t ? clean(JSON.parse(t)) : fresh(); } catch { S = fresh(); }
+const photoOk = v => /^data:image\/(jpeg|png|webp);base64,[\w+/=]+$/.test(v) ? v : '';
+const pickColors = (v, base) => v && Object.keys(base).every(k => hex(v[k])) ? Object.fromEntries(Object.keys(base).map(k => [k, v[k]])) : null;
+const okUrl = v => !v || /^https?:\/\/\S+\.\S+/i.test(v);
+const lum = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
+const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
 
-/* ย้อน ทำซ้ำ บันทึกในเครื่อง */
-const past = [], next = []; let lastPath = '', lastAt = 0, warned = false;
+let S, api, frame = 0, lastPath = '', lastAt = 0, warned = false;
+const past = [], next = [], mode = { size: 'desk' };
 function mark(path) {
   if (path && path === lastPath && Date.now() - lastAt < 1200) { lastAt = Date.now(); return; }
   past.push(JSON.stringify(S)); if (past.length > 80) past.shift(); next.length = 0; lastPath = path || ''; lastAt = Date.now();
 }
 function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(S)); warned = false; }
+  try { localStorage.setItem(cfg.key, JSON.stringify(S)); warned = false; }
   catch { if (!warned) { warned = true; tip('บันทึกในเครื่องนี้ไม่ได้ ดาวน์โหลดเป็น HTML เก็บไว้ก่อนปิดหน้านะครับ'); } }
 }
 function step(from, to) { if (!from.length) return; to.push(JSON.stringify(S)); S = JSON.parse(from.pop()); lastPath = ''; form(); push(); }
 const at = p => p.split('.').reduce((o, k) => o?.[k], S);
 function put(p, v) { const k = p.split('.'), last = k.pop(); k.reduce((o, x) => o[x], S)[last] = v; }
 
-/* ตัวอย่างหน้าเว็บ */
-const view = $('view'); let api, frame = 0, mode = { size: 'desk', time: 'open' };
+/* ตัวอย่าง */
+const view = $('view');
 const EDIT = `[data-p],[data-go]{cursor:pointer}[data-p]:hover,[data-go]:hover{outline:2px dashed #2563a8;outline-offset:3px}[data-p]:focus{outline:3px solid #2563a8;outline-offset:3px;cursor:text}`;
 function push() {
   $('undo').disabled = !past.length; $('redo').disabled = !next.length; save();
   clearTimeout(frame); frame = setTimeout(show, 30);
 }
-function show() { if (!api) return; api.set(copy(S)); when(); arm(); }
-function when() {
-  const i = S.hours.findIndex(Boolean), min = t => t.split(':')[0] * 60 + +t.split(':')[1];
-  if (mode.time === 'night' || i < 0) return api.at('2026-12-28T03:00');
-  const m = Math.min(1070, Math.max(360, Math.round(min(S.hours[i][0]) + (min(S.hours[i][1]) - min(S.hours[i][0])) / 3)));
-  api.at(`2026-12-${27 + i > 31 ? '' : 27 + i}T`.replace(/^2026-12-T$/, `2027-01-0${i - 4}T`) + String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'));
-}
+function show() { if (!api) return; api.set(copy(S)); cfg.shown?.(api); arm(); }
 function arm() { view.contentDocument.querySelectorAll('[data-p]:not([contenteditable])').forEach(e => { e.setAttribute('contenteditable', 'true'); e.spellcheck = false; }); }
-view.addEventListener('load', () => {
+function loaded() {
   const w = view.contentWindow, d = view.contentDocument; if (!w.THIRA) return;
   api = w.THIRA; d.head.appendChild(d.createElement('style')).textContent = EDIT;
   let was = '';
-  new MutationObserver(arm).observe(d.getElementById('trays'), { childList: true });
   d.addEventListener('focusin', e => { const p = e.target.dataset?.p; if (p) { was = str(at(p)); e.target.textContent = was; } });
   d.addEventListener('focusout', e => {
     const p = e.target.dataset?.p; if (!p) return;
@@ -174,160 +145,117 @@ view.addEventListener('load', () => {
   d.addEventListener('click', e => {
     const a = e.target.closest('a'); if (a) { e.preventDefault(); const h = a.getAttribute('href') || ''; if (h[0] === '#' && !e.target.closest('[data-p]')) d.querySelector(h)?.scrollIntoView({ behavior: 'smooth' }); }
     const g = e.target.closest('[data-go]'); if (g) jump(g.dataset.go);
-    else if (e.target.closest('#photo,#room-art')) jump('photo');
   });
-  show(); size();
-});
-view.srcdoc = TPL;
-function size() {
-  const b = $('stage').getBoundingClientRect(), phone = mode.size === 'phone' || innerWidth <= 860; $('stage').className = phone && innerWidth > 860 ? 'phone' : '';
-  const pad = phone && innerWidth > 860 ? 24 : 0, w = phone ? (innerWidth <= 860 ? b.width : 390) : Math.max(1240, b.width), k = Math.min(1, b.width / w), h = (b.height - pad * 2) / k;
-  Object.assign(view.style, { width: w + 'px', height: h + 'px', top: pad + 'px', transform: `scale(${k}) translateX(-50%)` });
+  cfg.loaded?.(d); show(); size();
 }
-new ResizeObserver(size).observe($('stage'));
+function size() {
+  const small = innerWidth <= 860, b = $('stage').getBoundingClientRect(), phone = mode.size === 'phone' || small; $('stage').className = phone && !small ? 'phone' : '';
+  const pad = phone && !small ? 24 : 0, w = phone ? (small ? b.width : 390) : Math.max(cfg.width, b.width), k = Math.min(1, b.width / w), h = (b.height - pad * 2) / k;
+  Object.assign(view.style, { width: w + 'px', height: h + 'px', top: pad + 'px', transform: `scale(${k}) translateX(-50%)` });
+  if (api) setTimeout(() => cfg.sized?.(), 60);
+}
 
 /* แผงแก้ไข */
-const inp = (p, label, o = {}) => `<label class="${o.c || ''}">${label}<input data-p="${p}" type="${o.t || 'text'}" value="${esc(at(p))}" ${o.t === 'number' ? 'min="0" step="any" inputmode="decimal"' : ''} ${o.ph ? `placeholder="${o.ph}"` : ''} ${o.u ? 'data-url' : ''}></label>`;
+const panel = $('panel'), open = new Set();
+const inp = (p, label, o = {}) => `<label class="${o.c || ''}">${label}<input data-p="${p}" type="${o.t || 'text'}" value="${esc(at(p))}" ${o.t === 'number' ? 'min="0" step="any" inputmode="decimal"' : ''} ${o.ph ? `placeholder="${esc(o.ph)}"` : ''} ${o.u ? 'data-url' : ''}></label>`;
 const area = (p, label) => `<label>${label}<textarea data-p="${p}" rows="2">${esc(at(p))}</textarea></label>`;
 const btn = (act, text, dis, aria) => `<button type="button" class="mini" data-act="${act}" ${dis ? 'disabled' : ''} ${aria ? `aria-label="${aria}"` : ''}>${text}</button>`;
 const head = (title, p, i, n, least = 0) => `<header><span>${title}</span>${btn(`up ${p} ${i}`, 'ขึ้น', !i)}${btn(`del ${p} ${i}`, 'ลบ', n <= least)}</header>`;
-const chk = (k, t) => `<label class="check"><input type="checkbox" data-show="${k}" ${S.show[k] ? 'checked' : ''}>${t}</label>`;
-const SECS = {
-  shop: ['ร้าน', () => inp('name', 'ชื่อร้าน') + inp('phone', 'เบอร์โทร', { t: 'tel' }) + area('address', 'ที่อยู่') + inp('mapUrl', 'ลิงก์แผนที่ (ไม่ใส่ก็ได้)', { t: 'url', ph: 'https://', u: 1 }) +
-    S.links.map((l, i) => `<div class="row">${inp(`links.${i}.label`, 'ชื่อปุ่ม', { ph: 'LINE' })}${inp(`links.${i}.url`, 'ลิงก์', { t: 'url', ph: 'https://', u: 1 })}${btn(`del links ${i}`, 'ลบ')}</div>`).join('') + btn('add links', 'เพิ่มปุ่ม LINE หรือโซเชียล')],
-  hours: ['เวลาเปิดปิด', () => [1,2,3,4,5,6,0].map(i => `<div class="day"><input type="checkbox" id="d${i}" data-day="${i}" ${S.hours[i] ? 'checked' : ''}><label for="d${i}" style="font-size:16px">${DAYS[i]}</label>${S.hours[i] ? [0, 1].map(k => `<input class="t" inputmode="text" maxlength="5" data-hour="${i}.${k}" data-p="hours.${i}${k ? '.1' : ''}" value="${S.hours[i][k]}" aria-label="${DAYS[i]} ${k ? 'ปิด' : 'เปิด'}">`).join('') : '<span class="hint">หยุด</span>'}</div>`).join('') + '<p class="err" id="herr" role="alert" hidden>เขียนแบบ 07:00 เวลาปิดต้องหลังเวลาเปิด และไม่ข้ามเที่ยงคืน</p>' + btn('same', 'ใช้เวลาของวันแรกกับทุกวันที่เปิด', !S.hours.some(Boolean))],
-  color: ['สี', () => { const c = S.colors || BASE; return `<div class="pals">${PALS.map(([n, p], i) => `<button type="button" data-act="pal ${i}" aria-pressed="${JSON.stringify(p) === JSON.stringify(S.colors)}"><i>${Object.values(p || BASE).map(x => `<b style="background:${x}"></b>`).join('')}</i>${n}</button>`).join('')}</div><div class="cols5">${[['wall','ผนัง'],['door','ประตู'],['yolk','แดด'],['red','แดง'],['sky','ฟ้า']].map(([k, t]) => `<label>${t}<input type="color" data-color="${k}" value="${c[k]}"></label>`).join('')}</div><p class="err" id="cerr" role="status"></p>`; }],
-  stars: ['แก้วเด่น', () => chk('stars', 'แสดงส่วนนี้') + S.stars.map((g, i) => `<div class="card">${head('แก้วที่ ' + (i + 1), 'stars', i, S.stars.length, 1)}<div class="row">${inp(`stars.${i}.name`, 'ชื่อ')}${inp(`stars.${i}.price`, 'ราคา', { t: 'number', c: 'sm' })}</div>${inp(`stars.${i}.note`, 'คำอธิบาย')}<p class="hint" data-p="stars.${i}.layers" tabindex="-1">ชั้นในแก้ว ไล่จากก้นขึ้นบน</p>${g.layers.map((l, k) => `<div class="row">${inp(`stars.${i}.layers.${k}.0`, 'ชั้น')}${inp(`stars.${i}.layers.${k}.1`, 'สี', { t: 'color', c: 'sm' })}${inp(`stars.${i}.layers.${k}.2`, 'ส่วน', { t: 'number', c: 'sm' })}${btn(`del stars.${i}.layers ${k}`, 'ลบ', g.layers.length < 2)}</div>`).join('')}${btn(`add stars.${i}.layers`, 'เพิ่มชั้น', g.layers.length > 3)}</div>`).join('') + btn('add stars', 'เพิ่มแก้ว', S.stars.length > 3)],
-  menu: ['เมนูและราคา', () => '<p class="hint">เว้นราคาว่างไว้ถ้าไม่มีแบบนั้น</p>' + S.menu.map((m, i) => `<div class="card">${head('หมวดที่ ' + (i + 1), 'menu', i, S.menu.length, 1)}${inp(`menu.${i}.title`, 'ชื่อหมวด')}<div class="row"><span style="flex:1" class="hint">ชื่อช่องราคา</span>${inp(`menu.${i}.cols.0`, 'ช่องแรก', { c: 'sm' })}${inp(`menu.${i}.cols.1`, 'ช่องสอง', { c: 'sm' })}</div>${m.items.map((x, k) => `<div class="row">${inp(`menu.${i}.items.${k}.0`, 'รายการ')}${inp(`menu.${i}.items.${k}.1`, esc(m.cols[0]), { t: 'number', c: 'sm' })}${inp(`menu.${i}.items.${k}.2`, esc(m.cols[1]), { t: 'number', c: 'sm' })}${btn(`del menu.${i}.items ${k}`, 'ลบ', 0, 'ลบ ' + esc(x[0]))}</div>`).join('')}${btn(`add menu.${i}.items`, 'เพิ่มรายการ')}</div>`).join('') + btn('add menu', 'เพิ่มหมวด')],
-  bakes: ['ขนมอบ', () => chk('bakes', 'แสดงส่วนนี้') + S.bakes.map((b, i) => `<div class="card">${head('รอบที่ ' + (i + 1), 'bakes', i, S.bakes.length, 1)}<div class="row">${inp(`bakes.${i}.name`, 'ชื่อ')}<label style="flex:0 0 118px">ออกจากเตา<input class="t" maxlength="5" data-time data-p="bakes.${i}.at" value="${b.at}"></label></div>${inp(`bakes.${i}.note`, 'คำอธิบายและราคา')}<label>ภาพ<select data-p="bakes.${i}.art">${[['toast','ขนมปังแผ่น'],['bun','ขนมปังกลม'],['cake','เค้กแผ่น']].map(([v, t]) => `<option value="${v}" ${v === b.art ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>`).join('') + btn('add bakes', 'เพิ่มรอบ', S.bakes.length > 5)],
-  seats: ['ที่นั่งและรูปร้าน', () => chk('seats', 'แสดงส่วนนี้') + `<div class="row"><button type="button" data-act="pic" data-p="photo">${S.photo ? 'เปลี่ยนรูป' : 'ใช้รูปร้านจริงแทนภาพวาด'}</button>${S.photo ? btn('nopic', 'กลับไปใช้ภาพวาด') : ''}</div>` + S.seats.map((x, i) => `<div class="row">${inp(`seats.${i}.0`, 'เรื่อง').replace('class=""', 'style="flex:0 0 92px"')}${inp(`seats.${i}.1`, 'รายละเอียด')}${btn(`del seats ${i}`, 'ลบ')}</div>`).join('') + btn('add seats', 'เพิ่มแถว')],
-  text: ['ข้อความบนหน้าเว็บ', () => Object.keys(LABEL).map(k => area('text.' + k, LABEL[k])).join('')],
-  file: ['ไฟล์งาน', () => '<p class="hint">งานบันทึกในเบราว์เซอร์นี้อัตโนมัติ ถ้าจะแก้ต่อที่เครื่องอื่น ให้เปิดไฟล์ HTML ที่ดาวน์โหลดไว้</p>' + btn('open', 'เปิดไฟล์ HTML มาแก้ต่อ') + btn('reset', 'เริ่มใหม่จากตัวอย่าง')],
-};
-const NEW = { links: () => ({ label: 'LINE', url: '' }), stars: () => ({ name: 'แก้วใหม่', price: 60, note: 'เล่าสั้นๆ ว่าเป็นอย่างไร', layers: [['นมสด','#fff4e2',60],['กาแฟ','#6b3519',40]] }), layers: () => ['ชั้นใหม่','#f6e3bd',20], menu: () => ({ title: 'หมวดใหม่', cols: ['ร้อน','เย็น'], items: [['รายการใหม่', 50, 55]] }), items: () => ['รายการใหม่', null, 55], bakes: () => ({ at: '15:00', name: 'ขนมใหม่', note: 'ชิ้นละ 40 บาท', art: 'bun' }), seats: () => ['เรื่อง', 'รายละเอียด'] };
-const open = new Set(['shop']);
-const panel = $('panel');
+const palettes = (pals, base, names) => { const c = S.colors || base; return `<div class="pals">${pals.map(([n, p], i) => `<button type="button" data-act="pal ${i}" aria-pressed="${JSON.stringify(p) === JSON.stringify(S.colors)}"><i>${Object.values(p || base).map(x => `<b style="background:${x}"></b>`).join('')}</i>${n}</button>`).join('')}</div><div class="cols">${names.map(([k, t]) => `<label>${t}<input type="color" data-color="${k}" value="${c[k]}"></label>`).join('')}</div><p class="err" id="cerr" role="status"></p>`; };
+const FILE_SEC = ['ไฟล์งาน', () => '<p class="hint">งานบันทึกในเบราว์เซอร์นี้อัตโนมัติ ถ้าจะแก้ต่อที่เครื่องอื่น ให้เปิดไฟล์ HTML ที่ดาวน์โหลดไว้</p>' + btn('open', 'เปิดไฟล์ HTML มาแก้ต่อ') + btn('reset', 'เริ่มใหม่จากตัวอย่าง')];
 function form() {
   const y = panel.scrollTop;
-  panel.innerHTML = Object.entries(SECS).map(([k, [t, f]]) => `<details data-k="${k}" ${open.has(k) ? 'open' : ''}><summary>${t}</summary><div class="sec">${f()}</div></details>`).join('');
-  panel.scrollTop = y; contrast(); urls();
+  panel.innerHTML = Object.entries(cfg.secs).map(([k, [t, f]]) => `<details data-k="${k}" ${open.has(k) ? 'open' : ''}><summary>${t}</summary><div class="sec">${f()}</div></details>`).join('');
+  panel.scrollTop = y; urls(); cfg.form?.();
 }
-panel.addEventListener('toggle', e => { const k = e.target.dataset.k; if (k) e.target.open ? open.add(k) : open.delete(k); }, true);
+function urls() { panel.querySelectorAll('[data-url]').forEach(f => f.setAttribute('aria-invalid', !okUrl(f.value))); }
 const field = p => panel.querySelector(`[data-p="${p}"]`);
 function jump(p) {
-  const f = field(p) || field(p.replace(/^hours\.(\d)$/, 'hours.$1')) || (/^hours/.test(p) && $('d' + p.split('.')[1])); if (!f) return;
+  const f = field(p) || cfg.jump?.(p); if (!f) return;
   if (innerWidth <= 860) tab('edit');
-  const box = f.closest('details'); box.open = true; f.scrollIntoView({ block: 'center' }); f.focus({ preventScroll: true }); if (f.select && f.type !== 'color') f.select();
+  f.closest('details').open = true; f.scrollIntoView({ block: 'center' }); f.focus({ preventScroll: true }); if (f.select && f.type !== 'color') f.select();
 }
-const lum = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
-const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
-function contrast() {
-  const c = S.colors || BASE, bad = [];
-  if (ratio(c.wall, '#0c2f29') < 4.5) bad.push('ผนังเข้มไป'); if (ratio(c.sky, '#0c2f29') < 4.5) bad.push('ฟ้าเข้มไป'); if (ratio(c.yolk, '#0c2f29') < 4.5) bad.push('แดดเข้มไป');
-  if (ratio(c.door, '#ffffff') < 4.5) bad.push('ประตูอ่อนไป'); if (ratio(c.red, '#ffffff') < 4.5) bad.push('แดงอ่อนไป');
-  $('cerr').textContent = bad.length ? 'ตัวหนังสือจะอ่านยาก: ' + bad.join(' ') : '';
-}
-const okUrl = v => !v || /^https?:\/\/\S+\.\S+/i.test(v);
-function urls() { panel.querySelectorAll('[data-url]').forEach(f => f.setAttribute('aria-invalid', !okUrl(f.value))); }
+panel.addEventListener('toggle', e => { const k = e.target.dataset.k; if (k) e.target.open ? open.add(k) : open.delete(k); }, true);
 panel.addEventListener('submit', e => e.preventDefault());
 panel.addEventListener('input', e => {
   const f = e.target, d = f.dataset;
-  if (d.color) { mark('color.' + d.color); S.colors = { ...(S.colors || BASE), [d.color]: f.value }; contrast(); panel.querySelectorAll('.pals button').forEach(b => b.setAttribute('aria-pressed', false)); return push(); }
-  if (d.hour) {
-    const [i, k] = d.hour.split('.'), h = [...S.hours[i]]; h[k] = clock(f.value);
-    const ok = hm(h[0]) && hm(h[1]) && h[0] < h[1]; f.setAttribute('aria-invalid', !ok); $('herr').hidden = ok;
-    if (ok) { panel.querySelectorAll(`[data-hour^="${i}."]`).forEach(x => x.setAttribute('aria-invalid', false)); mark('h' + d.hour); S.hours[i] = h; push(); } return;
-  }
-  if (d.day) { mark(); S.hours[d.day] = f.checked ? [...(S.hours.find(Boolean) || ['07:00','17:00'])] : null; form(); $('d' + d.day).focus(); return push(); }
-  if (d.show) { mark(); S.show[d.show] = f.checked; return push(); }
-  if (!d.p) return;
+  if (d.color) { mark('color.' + d.color); S.colors = { ...(S.colors || cfg.base), [d.color]: f.value }; panel.querySelectorAll('.pals button').forEach(b => b.setAttribute('aria-pressed', false)); cfg.form?.(); return push(); }
+  if (cfg.input?.(f, d) || !d.p) return;
   let v = f.value;
-  if (f.type === 'number') { v = num(v); if (v !== null && v < 0) v = 0; if (v === null && !/^menu/.test(d.p)) return; if (/layers/.test(d.p)) v = Math.max(1, v); }
-  if ('time' in d) { v = clock(v); f.setAttribute('aria-invalid', !v); if (!v) return; }
+  if (f.type === 'number') { v = num(v); if (v !== null && v < 0) v = 0; if (v === null && !cfg.blank?.(d.p)) return; if (cfg.least?.(d.p)) v = Math.max(1, v); }
   mark(d.p); put(d.p, v); if (d.url !== undefined) urls(); push();
 });
-/* เวลาที่พิมพ์ค้างไว้ผิด กลับเป็นค่าที่ใช้อยู่จริง */
-panel.addEventListener('focusout', e => { const d = e.target.dataset; if (d.hour && e.target.getAttribute('aria-invalid') === 'true' && !e.relatedTarget?.dataset?.hour?.startsWith(d.hour[0])) setTimeout(() => { form(); }, 1500); if (e.target.classList.contains('t') && e.target.getAttribute('aria-invalid') !== 'true') e.target.value = d.hour ? S.hours[d.hour[0]]?.[d.hour[2]] ?? '' : at(d.p); if ('time' in d && e.target.getAttribute('aria-invalid') === 'true') { e.target.value = at(d.p); e.target.setAttribute('aria-invalid', false); } if (e.target.type === 'number' && e.target.value === '' && !/^menu/.test(d.p)) e.target.value = at(d.p); });
+panel.addEventListener('focusout', e => { const f = e.target, d = f.dataset; cfg.blur?.(f, d, e); if (f.type === 'number' && f.value === '' && d.p && !cfg.blank?.(d.p)) f.value = at(d.p); });
 panel.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const [a, p, i] = b.dataset.act.split(' ');
   if (a === 'pic') return $('pic').click(); if (a === 'open') return $('work').click();
   mark();
-  if (a === 'add') at(p).push(NEW[p.split('.').pop()]());
+  if (a === 'add') at(p).push(cfg.neu[p.split('.').pop()]());
   if (a === 'del') at(p).splice(i, 1);
   if (a === 'up') { const l = at(p); [l[i - 1], l[i]] = [l[i], l[i - 1]]; }
-  if (a === 'pal') S.colors = copy(PALS[p][1]);
+  if (a === 'pal') S.colors = copy(cfg.pals[p][1]);
   if (a === 'nopic') S.photo = '';
-  if (a === 'same') { const h = S.hours[[1,2,3,4,5,6,0].find(d => S.hours[d])]; S.hours = S.hours.map(x => x && [...h]); }
-  if (a === 'reset') { S = fresh(); tip('เริ่มใหม่แล้ว กด "ย้อน" ถ้าอยากได้งานเดิมคืน'); }
-  form(); push();
-  if (a === 'add') { const n = at(p).length - 1, f = panel.querySelector(`[data-p^="${p}.${n}."]`); f?.focus(); f?.select?.(); }
+  if (a === 'reset') { S = cfg.fresh(); tip('เริ่มใหม่แล้ว กด "ย้อน" ถ้าอยากได้งานเดิมคืน'); }
+  cfg.act?.(a, p, i); form(); push();
+  if (a === 'add') { const n = at(p).length - 1, f = panel.querySelector(`[data-p^="${p}.${n}."],[data-p="${p}.${n}"]`); f?.focus(); f?.select?.(); }
   else panel.querySelector(`[data-act="${b.dataset.act}"]`)?.focus();
 });
 $('pic').addEventListener('change', async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   try {
-    const b = await createImageBitmap(f), k = Math.min(1, 1360 / Math.max(b.width, b.height)), c = document.createElement('canvas');
+    const b = await createImageBitmap(f), k = Math.min(1, cfg.photoMax / Math.max(b.width, b.height)), c = document.createElement('canvas');
     c.width = Math.round(b.width * k); c.height = Math.round(b.height * k); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(b, 0, 0, c.width, c.height);
-    mark(); S.photo = c.toDataURL('image/jpeg', .82); form(); push(); view.contentDocument.getElementById('room-band').scrollIntoView();
+    mark(); S.photo = c.toDataURL('image/jpeg', .85); cfg.gotPhoto?.(); form(); push();
   } catch { tip('เปิดรูปนี้ไม่ได้ ลองไฟล์ JPG หรือ PNG'); }
 });
 $('work').addEventListener('change', async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-  try { const m = (await f.text()).match(/\/\*DATA\*\/([\s\S]*?)\/\*END\*\//), d = JSON.parse(m[1]); mark(); S = clean(d); form(); push(); tip('เปิดงานแล้ว'); }
-  catch { tip('ไฟล์นี้ไม่ใช่เว็บที่ดาวน์โหลดจากหน้านี้'); }
+  try { const d = JSON.parse((await f.text()).match(/\/\*DATA\*\/([\s\S]*?)\/\*END\*\//)[1]); if (!cfg.mine(d)) throw 0; mark(); S = cfg.clean(d); form(); push(); tip('เปิดงานแล้ว'); }
+  catch { tip('ไฟล์นี้ไม่ใช่งานที่ดาวน์โหลดจากหน้านี้'); }
 });
 
 /* ดาวน์โหลด */
-function build() {
+function page() {
   const json = JSON.stringify(S, null, 2).replace(/</g, '\\u003c').replace(/\*\//g, '*\\/').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
-  let h = TPL.replace(/\/\*DATA\*\/[\s\S]*?\/\*END\*\//, () => '/*DATA*/' + json + '/*END*/');
-  for (const k in S.text) h = h.replace(new RegExp(`(data-t="${k}">)[^<]*`), (_, a) => a + esc(S.text[k]));
-  const title = S.name + (S.name.includes('กาแฟ') ? '' : ' ร้านกาแฟ');
-  return h.replace(/<title>[^<]*/, () => '<title>' + esc(title)).replace(/(<meta name="description" content=")[^"]*/, (_, a) => a + esc(S.text.intro)).replace(/(<meta name="theme-color" content=")[^"]*/, (_, a) => a + (S.colors || BASE).sky)
-    .replace(/(data-shop="name">)[^<]*/g, (_, a) => a + esc(S.name)).replace(/(data-shop="address">)[^<]*/, (_, a) => a + esc(S.address));
+  return cfg.bake(TPL.replace(/\/\*DATA\*\/[\s\S]*?\/\*END\*\//, () => '/*DATA*/' + json + '/*END*/'));
 }
 function give(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
-const file = t => (S.name.trim().replace(/[\\/:*?"<>|\s]+/g, '-').slice(0, 60) || 'ร้านกาแฟ') + '-' + t;
+const file = (t, alt) => [S.name.trim().replace(/[\\/:*?"<>|\s]+/g, '-').slice(0, 60) || alt, t];
 async function stageDoc(w, cls) {
   const f = document.createElement('iframe'); f.style.cssText = `position:fixed;left:-9999px;top:0;width:${w}px;height:900px;border:0`; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
-  const ready = new Promise(r => f.addEventListener('load', r, { once: true })); f.srcdoc = build(); document.body.append(f); await ready;
+  const ready = new Promise(r => f.addEventListener('load', r, { once: true })); f.srcdoc = page(); document.body.append(f); await ready;
   const d = f.contentDocument; d.documentElement.classList.add(cls); d.documentElement.style.overflow = 'hidden'; await d.fonts.ready;
-  if (S.hours.some(Boolean)) { const keep = mode.time; mode.time = 'open'; const old = api; api = f.contentWindow.THIRA; when(); api = old; mode.time = keep; }
-  d.getElementById('top').classList.add('open'); f.contentWindow.dispatchEvent(new Event('resize'));
-  await new Promise(r => setTimeout(r, 60)); return f;
+  cfg.stage?.(f); f.contentWindow.dispatchEvent(new Event('resize'));
+  await new Promise(r => setTimeout(r, 60)); cfg.settled?.(d); return f;
 }
-async function png(w, cls, name, high) {
+/* w = ความกว้างที่จัดหน้า, o.crop = ความกว้างที่เก็บลงภาพ */
+async function png(w, cls, name, o = {}) {
   const f = await stageDoc(w, cls);
   try {
-    const d = f.contentDocument, h = high || Math.ceil(d.body.getBoundingClientRect().height), c = d.documentElement.cloneNode(true);
-    c.querySelectorAll('script,meta,title,#photo').forEach(e => e.remove());
+    const d = f.contentDocument, h = o.high || Math.ceil((o.of ? d.querySelector(o.of) : d.body).getBoundingClientRect().height), c = d.documentElement.cloneNode(true);
+    c.querySelectorAll('script,meta,title,' + (o.drop || 'noscript')).forEach(e => e.remove());
     c.querySelector('style').textContent += '*{transition:none!important}';
-    const body = c.querySelector('body'); body.style.width = w + 'px'; c.style.background = '#fff';
+    c.querySelector('body').style.width = w + 'px'; c.style.background = '#fff';
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><foreignObject width="100%" height="100%">${new XMLSerializer().serializeToString(c)}</foreignObject></svg>`;
     const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); await img.decode();
-    const cv = document.createElement('canvas'), k = 2; cv.width = w * k; cv.height = h * k; const x = cv.getContext('2d');
-    x.drawImage(img, 0, 0, cv.width, cv.height); await new Promise(r => setTimeout(r, 250)); x.fillStyle = (S.colors || BASE).wall; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(img, 0, 0, cv.width, cv.height);
-    const blob = await new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error('empty')), 'image/png')); give(blob, name); return blob;
+    const cv = document.createElement('canvas'), k = 2, x = cv.getContext('2d'); cv.width = (o.crop || w) * k; cv.height = h * k;
+    x.drawImage(img, 0, 0, w * k, h * k); await new Promise(r => setTimeout(r, 250)); x.fillStyle = o.fill || '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(img, 0, 0, w * k, h * k);
+    give(await new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error('empty')), 'image/png')), name);
   } finally { f.remove(); }
 }
-const OUT = {
-  html: async () => { give(new Blob([build()], { type: 'text/html' }), 'index.html'); return 'ได้ไฟล์ index.html แล้ว'; },
-  pdf: async () => { const f = await stageDoc(794, 'sheet'); f.contentWindow.addEventListener('afterprint', () => setTimeout(() => f.remove(), 500)); f.contentWindow.focus(); f.contentWindow.print(); return 'เลือก "บันทึกเป็น PDF" ในหน้าต่างพิมพ์'; },
-  post: async () => { await png(540, 'poster', file('โพสต์.png'), 675); return 'ได้ภาพโพสต์แล้ว'; },
-  menu: async () => { await png(794, 'sheet', file('เมนู.png')); return 'ได้ภาพเมนูแล้ว'; },
-};
-$('get').addEventListener('click', () => {
-  const left = []; if (S.name === SAMPLE.name) left.push('ชื่อร้าน'); if (S.phone === SAMPLE.phone) left.push('เบอร์โทร'); if (S.address === SAMPLE.address) left.push('ที่อยู่'); if (JSON.stringify(S.menu) === JSON.stringify(SAMPLE.menu)) left.push('เมนูและราคา'); if (S.show.seats && JSON.stringify(S.seats) === JSON.stringify(SAMPLE.seats)) left.push('ข้อมูลที่นั่ง');
-  const bad = [S.mapUrl, ...S.links.map(l => l.url)].some(u => !okUrl(u));
-  $('warn').hidden = !left.length && !bad; $('warn').textContent = [left.length && 'ยังเป็นข้อมูลตัวอย่าง: ' + left.join(', '), bad && 'มีลิงก์ที่ไม่ขึ้นต้นด้วย https:// จะไม่แสดงบนเว็บ'].filter(Boolean).join('  ');
-  $('say').textContent = ''; $('dl').showModal();
-});
+async function print(w, cls) {
+  const f = await stageDoc(w, cls), W = f.contentWindow, t = document.title;
+  document.title = f.contentDocument.title; /* ชื่อไฟล์ PDF ที่เบราว์เซอร์เสนอ */
+  W.addEventListener('afterprint', () => { document.title = t; setTimeout(() => f.remove(), 500); }); W.focus(); W.print();
+  return 'เลือก "บันทึกเป็น PDF" ในหน้าต่างพิมพ์';
+}
+$('get').addEventListener('click', () => { const w = cfg.warn(); $('warn').hidden = !w; $('warn').textContent = w; $('say').textContent = ''; $('dl').showModal(); });
 $('dl').addEventListener('click', async e => {
   if (e.target.id === 'close') return $('dl').close();
   const b = e.target.closest('[data-out]'); if (!b) return;
   const all = $('dl').querySelectorAll('[data-out]'); all.forEach(x => x.disabled = true); $('say').textContent = 'กำลังทำไฟล์';
-  try { $('say').textContent = await OUT[b.dataset.out](); } catch (err) { console.error(err); $('say').textContent = 'ทำไฟล์ไม่สำเร็จในเบราว์เซอร์นี้ ลอง Chrome หรือ Edge'; }
+  try { $('say').textContent = await cfg.outs[b.dataset.out](); } catch (err) { console.error(err); $('say').textContent = 'ทำไฟล์ไม่สำเร็จในเบราว์เซอร์นี้ ลอง Chrome หรือ Edge'; }
   all.forEach(x => x.disabled = false);
 });
 
@@ -335,7 +263,6 @@ function tip(t) { $('tip').firstElementChild.textContent = t; $('tip').hidden = 
 $('tip').querySelector('button').addEventListener('click', () => $('tip').hidden = true);
 const press = (g, v) => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
 $('size').addEventListener('click', e => { const v = e.target.dataset.v; if (v) { mode.size = v; press($('size'), v); size(); } });
-$('time').addEventListener('click', e => { const v = e.target.dataset.v; if (v) { mode.time = v; press($('time'), v); if (api) { when(); arm(); } } });
 function tab(v) { document.body.classList.toggle('see', v === 'see'); press($('tabs'), v); size(); }
 $('tabs').addEventListener('click', e => { if (e.target.dataset.v) tab(e.target.dataset.v); });
 $('undo').addEventListener('click', () => step(past, next)); $('redo').addEventListener('click', () => step(next, past));
@@ -344,7 +271,126 @@ function keys(e) {
   if (k === 'z' && !e.shiftKey) { e.preventDefault(); step(past, next); } else if (k === 'y' || k === 'z') { e.preventDefault(); step(next, past); }
 }
 document.addEventListener('keydown', keys);
-$('undo').disabled = $('redo').disabled = true; form();
+function boot() {
+  try { const t = localStorage.getItem(cfg.key); S = t ? cfg.clean(JSON.parse(t)) : cfg.fresh(); } catch { S = cfg.fresh(); }
+  $('undo').disabled = $('redo').disabled = true; open.add(Object.keys(cfg.secs)[0]); form();
+  view.addEventListener('load', loaded); view.srcdoc = TPL; new ResizeObserver(size).observe($('stage'));
+}
+
+
+const DAYS = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+const BASE = { wall:'#f3a29b', door:'#0f4a40', yolk:'#ffc72e', red:'#d8352a', sky:'#a9dcea' };
+const PALS = [['ชมพูตลาด', null], ['ฟ้าทะเล', { wall:'#8cc7e0', door:'#17406d', yolk:'#ffd447', red:'#d63a2f', sky:'#ffd9c7' }], ['มะนาว', { wall:'#c9dc7a', door:'#1d5135', yolk:'#ffd52e', red:'#c93a1e', sky:'#bfe6ea' }],
+  ['ส้มอิฐ', { wall:'#f2a071', door:'#46291f', yolk:'#ffcf4a', red:'#b32d1f', sky:'#bfe0d8' }], ['ม่วงเผือก', { wall:'#c9b1e6', door:'#40286b', yolk:'#ffd34d', red:'#c42d52', sky:'#cfe6f5' }], ['ขาวดำแดง', { wall:'#e9e6df', door:'#26292b', yolk:'#ffd23d', red:'#cc2b22', sky:'#cfd9dd' }]];
+const LABEL = { h1:'พาดหัว', intro:'คำแนะนำร้าน', stars:'หัวข้อแก้วเด่น', menu:'หัวข้อเมนู', menuNote:'หมายเหตุใต้เมนู', bakes:'หัวข้อขนม', seats:'หัวข้อที่นั่ง', visit:'หัวข้อมาร้าน', foot:'ข้อความล่างสุด' };
+
+const hm = v => /^([01]\d|2[0-3]):[0-5]\d$/.test(v);
+/* รับ 7:00 7.00 0700 หรือ 7 แล้วเก็บเป็น 07:00 */
+const clock = v => { const m = String(v).trim().match(/^(\d{1,2})(?:[:.]?(\d{2}))?$/), t = m && m[1].padStart(2, '0') + ':' + (m[2] || '00'); return hm(t) ? t : ''; };
+function clean(x) {
+  const d = SAMPLE; x = x && typeof x === 'object' ? x : {};
+  return {
+    name: str(x.name, d.name), address: str(x.address), phone: str(x.phone), mapUrl: str(x.mapUrl),
+    links: list(x.links, [], l => ({ label: str(l?.label), url: str(l?.url) })),
+    photo: photoOk(x.photo),
+    colors: pickColors(x.colors, BASE),
+    show: Object.fromEntries(['stars','bakes','seats'].map(k => [k, x.show?.[k] !== false])),
+    text: Object.fromEntries(Object.keys(d.text).map(k => [k, str(x.text?.[k], d.text[k])])),
+    seats: list(x.seats, d.seats, s => [str(s?.[0]), str(s?.[1])]),
+    hours: DAYS.map((_, i) => { const h = Array.isArray(x.hours) ? x.hours[i] : d.hours[i]; return Array.isArray(h) && hm(h[0]) && hm(h[1]) && h[0] < h[1] ? [h[0], h[1]] : null; }),
+    stars: list(x.stars, d.stars, g => ({ name: str(g?.name), price: num(g?.price) ?? 0, note: str(g?.note), layers: list(g?.layers, [], l => [str(l?.[0]), hex(l?.[1]) ? l[1] : '#6b3519', Math.max(1, num(l?.[2]) ?? 20)]) })).slice(0, 4),
+    menu: list(x.menu, d.menu, m => ({ title: str(m?.title), cols: [str(m?.cols?.[0], 'ร้อน'), str(m?.cols?.[1], 'เย็น')], items: list(m?.items, [], r => [str(r?.[0]), num(r?.[1] ?? null), num(r?.[2] ?? null)]) })),
+    bakes: list(x.bakes, d.bakes, b => ({ at: hm(b?.at) ? b.at : '09:00', name: str(b?.name), note: str(b?.note), art: ['toast','bun','cake'].includes(b?.art) ? b.art : 'bun' })),
+  };
+}
+const fresh = () => { const d = clean(SAMPLE); d.text.foot = ''; return d; };
+function when() {
+  const i = S.hours.findIndex(Boolean), min = t => t.split(':')[0] * 60 + +t.split(':')[1];
+  if (mode.time === 'night' || i < 0) return api.at('2026-12-28T03:00');
+  const m = Math.min(1070, Math.max(360, Math.round(min(S.hours[i][0]) + (min(S.hours[i][1]) - min(S.hours[i][0])) / 3)));
+  api.at(`2026-12-${27 + i > 31 ? '' : 27 + i}T`.replace(/^2026-12-T$/, `2027-01-0${i - 4}T`) + String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'));
+}
+const chk = (k, t) => `<label class="check"><input type="checkbox" data-show="${k}" ${S.show[k] ? 'checked' : ''}>${t}</label>`;
+const SECS = {
+  shop: ['ร้าน', () => inp('name', 'ชื่อร้าน') + inp('phone', 'เบอร์โทร', { t: 'tel' }) + area('address', 'ที่อยู่') + inp('mapUrl', 'ลิงก์แผนที่ (ไม่ใส่ก็ได้)', { t: 'url', ph: 'https://', u: 1 }) +
+    S.links.map((l, i) => `<div class="row">${inp(`links.${i}.label`, 'ชื่อปุ่ม', { ph: 'LINE' })}${inp(`links.${i}.url`, 'ลิงก์', { t: 'url', ph: 'https://', u: 1 })}${btn(`del links ${i}`, 'ลบ')}</div>`).join('') + btn('add links', 'เพิ่มปุ่ม LINE หรือโซเชียล')],
+  hours: ['เวลาเปิดปิด', () => [1,2,3,4,5,6,0].map(i => `<div class="day"><input type="checkbox" id="d${i}" data-day="${i}" ${S.hours[i] ? 'checked' : ''}><label for="d${i}" style="font-size:16px">${DAYS[i]}</label>${S.hours[i] ? [0, 1].map(k => `<input class="t" inputmode="text" maxlength="5" data-hour="${i}.${k}" data-p="hours.${i}${k ? '.1' : ''}" value="${S.hours[i][k]}" aria-label="${DAYS[i]} ${k ? 'ปิด' : 'เปิด'}">`).join('') : '<span class="hint">หยุด</span>'}</div>`).join('') + '<p class="err" id="herr" role="alert" hidden>เขียนแบบ 07:00 เวลาปิดต้องหลังเวลาเปิด และไม่ข้ามเที่ยงคืน</p>' + btn('same', 'ใช้เวลาของวันแรกกับทุกวันที่เปิด', !S.hours.some(Boolean))],
+  color: ['สี', () => palettes(PALS, BASE, [['wall','ผนัง'],['door','ประตู'],['yolk','แดด'],['red','แดง'],['sky','ฟ้า']])],
+  stars: ['แก้วเด่น', () => chk('stars', 'แสดงส่วนนี้') + S.stars.map((g, i) => `<div class="card">${head('แก้วที่ ' + (i + 1), 'stars', i, S.stars.length, 1)}<div class="row">${inp(`stars.${i}.name`, 'ชื่อ')}${inp(`stars.${i}.price`, 'ราคา', { t: 'number', c: 'sm' })}</div>${inp(`stars.${i}.note`, 'คำอธิบาย')}<p class="hint" data-p="stars.${i}.layers" tabindex="-1">ชั้นในแก้ว ไล่จากก้นขึ้นบน</p>${g.layers.map((l, k) => `<div class="row">${inp(`stars.${i}.layers.${k}.0`, 'ชั้น')}${inp(`stars.${i}.layers.${k}.1`, 'สี', { t: 'color', c: 'sm' })}${inp(`stars.${i}.layers.${k}.2`, 'ส่วน', { t: 'number', c: 'sm' })}${btn(`del stars.${i}.layers ${k}`, 'ลบ', g.layers.length < 2)}</div>`).join('')}${btn(`add stars.${i}.layers`, 'เพิ่มชั้น', g.layers.length > 3)}</div>`).join('') + btn('add stars', 'เพิ่มแก้ว', S.stars.length > 3)],
+  menu: ['เมนูและราคา', () => '<p class="hint">เว้นราคาว่างไว้ถ้าไม่มีแบบนั้น</p>' + S.menu.map((m, i) => `<div class="card">${head('หมวดที่ ' + (i + 1), 'menu', i, S.menu.length, 1)}${inp(`menu.${i}.title`, 'ชื่อหมวด')}<div class="row"><span style="flex:1" class="hint">ชื่อช่องราคา</span>${inp(`menu.${i}.cols.0`, 'ช่องแรก', { c: 'sm' })}${inp(`menu.${i}.cols.1`, 'ช่องสอง', { c: 'sm' })}</div>${m.items.map((x, k) => `<div class="row">${inp(`menu.${i}.items.${k}.0`, 'รายการ')}${inp(`menu.${i}.items.${k}.1`, esc(m.cols[0]), { t: 'number', c: 'sm' })}${inp(`menu.${i}.items.${k}.2`, esc(m.cols[1]), { t: 'number', c: 'sm' })}${btn(`del menu.${i}.items ${k}`, 'ลบ', 0, 'ลบ ' + esc(x[0]))}</div>`).join('')}${btn(`add menu.${i}.items`, 'เพิ่มรายการ')}</div>`).join('') + btn('add menu', 'เพิ่มหมวด')],
+  bakes: ['ขนมอบ', () => chk('bakes', 'แสดงส่วนนี้') + S.bakes.map((b, i) => `<div class="card">${head('รอบที่ ' + (i + 1), 'bakes', i, S.bakes.length, 1)}<div class="row">${inp(`bakes.${i}.name`, 'ชื่อ')}<label style="flex:0 0 118px">ออกจากเตา<input class="t" maxlength="5" data-time data-p="bakes.${i}.at" value="${b.at}"></label></div>${inp(`bakes.${i}.note`, 'คำอธิบายและราคา')}<label>ภาพ<select data-p="bakes.${i}.art">${[['toast','ขนมปังแผ่น'],['bun','ขนมปังกลม'],['cake','เค้กแผ่น']].map(([v, t]) => `<option value="${v}" ${v === b.art ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>`).join('') + btn('add bakes', 'เพิ่มรอบ', S.bakes.length > 5)],
+  seats: ['ที่นั่งและรูปร้าน', () => chk('seats', 'แสดงส่วนนี้') + `<div class="row"><button type="button" data-act="pic" data-p="photo">${S.photo ? 'เปลี่ยนรูป' : 'ใช้รูปร้านจริงแทนภาพวาด'}</button>${S.photo ? btn('nopic', 'กลับไปใช้ภาพวาด') : ''}</div>` + S.seats.map((x, i) => `<div class="row">${inp(`seats.${i}.0`, 'เรื่อง').replace('class=""', 'style="flex:0 0 92px"')}${inp(`seats.${i}.1`, 'รายละเอียด')}${btn(`del seats ${i}`, 'ลบ')}</div>`).join('') + btn('add seats', 'เพิ่มแถว')],
+  text: ['ข้อความบนหน้าเว็บ', () => Object.keys(LABEL).map(k => area('text.' + k, LABEL[k])).join('')],
+  file: FILE_SEC,
+};
+const NEW = { links: () => ({ label: 'LINE', url: '' }), stars: () => ({ name: 'แก้วใหม่', price: 60, note: 'เล่าสั้นๆ ว่าเป็นอย่างไร', layers: [['นมสด','#fff4e2',60],['กาแฟ','#6b3519',40]] }), layers: () => ['ชั้นใหม่','#f6e3bd',20], menu: () => ({ title: 'หมวดใหม่', cols: ['ร้อน','เย็น'], items: [['รายการใหม่', 50, 55]] }), items: () => ['รายการใหม่', null, 55], bakes: () => ({ at: '15:00', name: 'ขนมใหม่', note: 'ชิ้นละ 40 บาท', art: 'bun' }), seats: () => ['เรื่อง', 'รายละเอียด'] };
+function contrast() {
+  const c = S.colors || BASE, bad = [];
+  if (ratio(c.wall, '#0c2f29') < 4.5) bad.push('ผนังเข้มไป'); if (ratio(c.sky, '#0c2f29') < 4.5) bad.push('ฟ้าเข้มไป'); if (ratio(c.yolk, '#0c2f29') < 4.5) bad.push('แดดเข้มไป');
+  if (ratio(c.door, '#ffffff') < 4.5) bad.push('ประตูอ่อนไป'); if (ratio(c.red, '#ffffff') < 4.5) bad.push('แดงอ่อนไป');
+  $('cerr').textContent = bad.length ? 'ตัวหนังสือจะอ่านยาก: ' + bad.join(' ') : '';
+}
+/* ภาพโพสต์: เวลาหลายบรรทัดต้องไม่ทับดวงอาทิตย์ ลดทีละขั้นจนพอดี */
+function roomy(d) {
+  const e = q => d.querySelector(q), hit = () => e('#when').getBoundingClientRect().bottom + 8 > e('#sun').getBoundingClientRect().top;
+  for (const f of [() => e('.scene').style.bottom = '-18px', () => e('.say h1').style.fontSize = '33px', () => e('#when').style.fontSize = '15px', () => e('.say h1').style.fontSize = '28px', () => e('.say h1 + p').style.display = 'none']) { if (!hit()) return; f(); }
+}
+mode.time = 'open';
+const cfg = {
+  key: 'thira-templates:coffee-shop', width: 1240, photoMax: 1360, base: BASE, pals: PALS, clean, fresh, secs: SECS, neu: NEW, form: contrast,
+  mine: d => Array.isArray(d.stars),
+  shown: when,
+  loaded(d) {
+    new MutationObserver(arm).observe(d.getElementById('trays'), { childList: true });
+    d.addEventListener('click', e => { if (e.target.closest('#photo,#room-art')) jump('photo'); });
+  },
+  blank: p => /^menu/.test(p), least: p => /layers/.test(p),
+  jump: p => /^hours/.test(p) && $('d' + p.split('.')[1]),
+  gotPhoto: () => setTimeout(() => view.contentDocument.getElementById('room-band').scrollIntoView(), 80),
+  input(f, d) {
+    if (d.hour) {
+      const [i, k] = d.hour.split('.'), h = [...S.hours[i]]; h[k] = clock(f.value);
+      const ok = hm(h[0]) && hm(h[1]) && h[0] < h[1]; f.setAttribute('aria-invalid', !ok); $('herr').hidden = ok;
+      if (ok) { panel.querySelectorAll(`[data-hour^="${i}."]`).forEach(x => x.setAttribute('aria-invalid', false)); mark('h' + d.hour); S.hours[i] = h; push(); } return true;
+    }
+    if (d.day) { mark(); S.hours[d.day] = f.checked ? [...(S.hours.find(Boolean) || ['07:00','17:00'])] : null; form(); $('d' + d.day).focus(); push(); return true; }
+    if (d.show) { mark(); S.show[d.show] = f.checked; push(); return true; }
+    if ('time' in d) { const v = clock(f.value); f.setAttribute('aria-invalid', !v); if (v) { mark(d.p); put(d.p, v); push(); } return true; }
+  },
+  /* เวลาที่พิมพ์ค้างไว้ผิด กลับเป็นค่าที่ใช้อยู่จริง */
+  blur(f, d, e) {
+    const bad = f.getAttribute('aria-invalid') === 'true';
+    if (d.hour && bad) { if (!e.relatedTarget?.dataset?.hour?.startsWith(d.hour[0])) setTimeout(form, 1500); }
+    else if (d.hour) f.value = S.hours[d.hour[0]]?.[d.hour[2]] ?? '';
+    else if ('time' in d) { f.value = at(d.p); f.setAttribute('aria-invalid', false); }
+  },
+  act(a) { if (a === 'same') { const h = S.hours[[1,2,3,4,5,6,0].find(d => S.hours[d])]; S.hours = S.hours.map(x => x && [...h]); } },
+  bake(h) {
+  for (const k in S.text) h = h.replace(new RegExp(`(data-t="${k}">)[^<]*`), (_, a) => a + esc(S.text[k]));
+  const title = S.name + (S.name.includes('กาแฟ') ? '' : ' ร้านกาแฟ');
+  return h.replace(/<title>[^<]*/, () => '<title>' + esc(title)).replace(/(<meta name="description" content=")[^"]*/, (_, a) => a + esc(S.text.intro)).replace(/(<meta name="theme-color" content=")[^"]*/, (_, a) => a + (S.colors || BASE).sky)
+    .replace(/(data-shop="name">)[^<]*/g, (_, a) => a + esc(S.name)).replace(/(data-shop="address">)[^<]*/, (_, a) => a + esc(S.address));
+  },
+  stage(f) {
+    if (S.hours.some(Boolean)) { const t = mode.time, old = api; mode.time = 'open'; api = f.contentWindow.THIRA; when(); api = old; mode.time = t; }
+    f.contentDocument.getElementById('top').classList.add('open');
+  },
+  settled(d) { if (d.documentElement.classList.contains('poster')) roomy(d); },
+  outs: {
+    html: async () => { give(new Blob([page()], { type: 'text/html' }), 'index.html'); return 'ได้ไฟล์ index.html แล้ว'; },
+    pdf: () => print(794, 'sheet'),
+    post: async () => { await png(540, 'poster', file('โพสต์.png', 'ร้านกาแฟ').join('-'), { high: 675, drop: '#photo', fill: (S.colors || BASE).wall }); return 'ได้ภาพโพสต์แล้ว'; },
+    menu: async () => { await png(794, 'sheet', file('เมนู.png', 'ร้านกาแฟ').join('-'), { drop: '#photo', fill: (S.colors || BASE).wall }); return 'ได้ภาพเมนูแล้ว'; },
+  },
+  warn() {
+    const same = k => JSON.stringify(S[k]) === JSON.stringify(SAMPLE[k]), left = [['name','ชื่อร้าน'],['phone','เบอร์โทร'],['address','ที่อยู่'],['menu','เมนูและราคา']].filter(([k]) => same(k)).map(x => x[1]);
+    if (S.show.seats && same('seats')) left.push('ข้อมูลที่นั่ง');
+    const bad = [S.mapUrl, ...S.links.map(l => l.url)].some(u => !okUrl(u));
+    return [left.length && 'ยังเป็นข้อมูลตัวอย่าง: ' + left.join(', '), bad && 'มีลิงก์ที่ไม่ขึ้นต้นด้วย https:// จะไม่แสดงบนเว็บ'].filter(Boolean).join('  ');
+  },
+};
+$('time').addEventListener('click', e => { const v = e.target.dataset.v; if (v) { mode.time = v; press($('time'), v); if (api) { when(); arm(); } } });
+boot();
 }
 </script>
 </body>

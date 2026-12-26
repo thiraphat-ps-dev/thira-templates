@@ -7,10 +7,10 @@
 <style>
 @font-face{font-family:"Thira Sans";src:url(%THIRA_SANS%) format("woff2");font-weight:100 700;font-display:swap}
 /* สี: เปลี่ยนตรงนี้ที่เดียว */
-:root{--main:#2a3ee0;--pop:#ff6b4a;--ink:#14161f;--soft:#e4e8ff;--line:#b9bfdc;color-scheme:light;--s:1}
+:root{--main:#2a3ee0;--pop:#ff6b4a;--ink:#14161f;--soft:color-mix(in srgb,var(--main) 12%,#fff);--line:color-mix(in srgb,var(--main) 28%,#fff);color-scheme:light;--s:1}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#c5cdfb;color:var(--ink);font:calc(14.500px*var(--s))/1.6 "Thira Sans","Noto Sans Thai",Tahoma,sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body{margin:0;background:color-mix(in srgb,var(--main) 26%,#fff);color:var(--ink);font:calc(14.500px*var(--s))/1.6 "Thira Sans","Noto Sans Thai",Tahoma,sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
 a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
 :focus-visible{outline:3px solid var(--pop);outline-offset:2px}
@@ -23,9 +23,9 @@ main{background:#fff;width:210mm;min-height:296.5mm;margin:32px auto;display:fle
 h1{font-size:calc(50px*var(--s));line-height:1.35;font-weight:700}
 .role{font-size:calc(21px*var(--s));line-height:1.45;font-weight:500}
 .contact{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 14px;margin-top:auto;padding-top:14px}
-.contact dt{color:#d3d9ff}.contact dd{font-weight:500;overflow-wrap:anywhere}
+.contact dt{color:color-mix(in srgb,var(--main) 18%,#fff)}.contact dd{font-weight:500;overflow-wrap:anywhere}
 .face{background:var(--pop);min-height:58mm;overflow:hidden;position:relative}
-.face svg,.face img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.face svg,.face img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:50% 25%}
 .noface .top{grid-template-columns:minmax(0,1fr)}
 
 /* เส้นเวลา */
@@ -68,31 +68,33 @@ h3{font-size:calc(17px*var(--s));line-height:1.45}
 }
 @media screen and (max-width:560px){.top{grid-template-columns:minmax(0,1fr) 112px}.face{min-height:150px}.who .contact{display:none}.lower{display:grid!important;background:var(--main);color:#fff;grid-column:1/-1;padding:14px 20px 18px;margin:0;border-top:1.5px solid #ffffff55}}
 .lower{display:none}
+.sheet body{background:#fff}.sheet main{margin:0}.sheet .note{display:none}
 @page{size:A4;margin:0}
 @media print{body{background:#fff}main{margin:0}.note{display:none}.job>div,.pair section{break-inside:avoid}h2{break-after:avoid}}
 </style>
+<style id="paper"></style>
 </head>
 <body>
 <main id="cv">
   <header class="top">
-    <div class="who"><h1 id="name"></h1><p class="role" id="role"></p><dl class="contact" id="contact"></dl></div>
-    <div class="face" id="face">
+    <div class="who"><h1 id="name" data-p="name"></h1><p class="role" id="role" data-p="role"></p><dl class="contact" id="contact"></dl></div>
+    <div class="face" id="face" data-go="photo">
       <svg viewBox="0 0 180 230" preserveAspectRatio="xMidYMax slice" role="img" aria-label="ภาพวาดแทนรูปถ่าย">
-        <path fill="#ff8a6c" d="M0 0h180v230H0z"/><path fill="var(--pop)" d="M112 0h68v230H60z"/>
+        <path fill="color-mix(in srgb,var(--pop) 78%,#fff)" d="M0 0h180v230H0z"/><path fill="var(--pop)" d="M112 0h68v230H60z"/>
         <path fill="#1b1d3a" d="M42 98c-6-50 20-76 52-76 34 0 56 26 50 76-2 22 8 34 4 58-20 14-86 16-108 0-6-22 4-36 2-58z"/>
         <path fill="#e2a57f" d="M76 130h36v44H76z"/><path fill="#c98662" d="M76 144q20 20 36 2v14q-16 14-36-2z"/>
         <path fill="#f0ba95" d="M60 84c0-26 14-40 34-40s34 14 34 40c0 34-14 58-34 58S60 118 60 84z"/><path fill="#e2a57f" d="M108 48c14 6 20 18 20 36 0 34-14 58-34 58 18-18 24-54 14-94z"/>
         <path fill="#1b1d3a" d="M56 92c-2-34 16-54 40-54 22 0 38 18 36 52-8-10-14-22-16-34-14 14-36 18-52 18-2 6-4 12-8 18z"/>
         <path stroke="#1b1d3a" stroke-width="3.500" stroke-linecap="round" fill="none" d="M74 86q6-4 12 0M103 86q6-4 12 0"/><circle cx="80" cy="95" r="3.200" fill="#1b1d3a"/><circle cx="109" cy="95" r="3.200" fill="#1b1d3a"/>
         <path stroke="#c98662" stroke-width="3" stroke-linecap="round" fill="none" d="M95 98l-3 13h5"/><path fill="#fff" d="M83 120q12 6 23 0-3 11-12 11t-11-11z"/>
-        <path fill="#fff" d="M70 166l24 24 24-24 14 64H56z"/><path fill="var(--main)" d="M10 230c0-38 20-52 62-66l22 66zM178 230c0-38-20-52-62-66l-22 66z"/><path fill="#1b2bb0" d="M72 164l22 66-30-34 6-6-10-6zM116 164l-22 66 30-34-6-6 10-6z"/>
+        <path fill="#fff" d="M70 166l24 24 24-24 14 64H56z"/><path fill="var(--main)" d="M10 230c0-38 20-52 62-66l22 66zM178 230c0-38-20-52-62-66l-22 66z"/><path fill="color-mix(in srgb,var(--main) 74%,#000)" d="M72 164l22 66-30-34 6-6-10-6zM116 164l-22 66 30-34-6-6 10-6z"/>
       </svg>
     </div>
     <dl class="contact lower" id="contact2" aria-hidden="true"></dl>
   </header>
   <div class="scale" id="scale" aria-hidden="true"><div class="lanes" id="lanes"></div><div class="years" id="years"></div></div>
   <div class="body">
-    <p class="about" id="about"></p>
+    <p class="about" id="about" data-p="about"></p>
     <section id="work"></section>
     <section id="skills"></section>
     <div class="pair"><section id="study"></section><section id="more"></section></div>
@@ -106,6 +108,7 @@ let CV = /*DATA*/{
   name: 'มาลี ตัวอย่างดี',
   role: 'ผู้จัดการร้านค้าปลีก',
   contact: [['โทร', '081-555-0142'], ['อีเมล', 'malee@example.com'], ['ที่อยู่', 'อำเภอเมือง เชียงใหม่']],
+  colors: null,     // เช่น { main:'#2a3ee0', pop:'#ff6b4a' }
   photo: '',        // รูปถ่ายแบบ data:image/... ถ้าว่างใช้ภาพวาด
   showFace: true,
   showScale: true,
@@ -135,35 +138,36 @@ const idx = t => { if (!t) return now(); const [y, m] = t.split('-'); return y *
 const year = y => CV.era === 'be' ? y + 543 : y;
 const show = t => t ? `${MON[idx(t) % 12]} ${year(Math.floor(idx(t) / 12))}` : 'ปัจจุบัน';
 const long = j => { const n = Math.max(1, idx(j.to) - idx(j.from) + 1), y = Math.floor(n / 12), m = n % 12; return [y && y + ' ปี', m && m + ' เดือน'].filter(Boolean).join(' '); };
-const item = (j, study) => `<div class="job"><p class="date">${show(j.from)} ถึง${study ? ' ' : '<br class="br"> '}${show(j.to)}${study ? '' : `<b>${long(j)}</b>`}</p><div><h3>${phrase(j.role)}</h3><p class="at">${phrase(j.at)}</p>${j.points && j.points.length ? `<ul>${j.points.map(p => `<li>${phrase(p)}</li>`).join('')}</ul>` : ''}${j.note ? `<p>${phrase(j.note)}</p>` : ''}</div></div>`;
+const item = (j, i) => `<div class="job"><p class="date" data-go="work.${i}.from">${show(j.from)} ถึง<br> ${show(j.to)}<b>${long(j)}</b></p><div><h3 data-p="work.${i}.role">${phrase(j.role)}</h3><p class="at" data-p="work.${i}.at">${phrase(j.at)}</p><ul>${j.points.map((p, k) => p && `<li data-p="work.${i}.points.${k}">${phrase(p)}</li>`).join('')}</ul></div></div>`;
 const link = (k, v) => /^\S+@\S+\.\S+$/.test(v) ? `<a href="mailto:${esc(v)}">${esc(v)}</a>` : /^[+\d][\d\s-]{7,}$/.test(v) ? `<a href="tel:${v.replace(/[^+\d]/g, '')}">${esc(v)}</a>` : /^https?:\/\//.test(v) ? `<a href="${esc(v)}">${esc(v.replace(/^https?:\/\/(www\.)?/, ''))}</a>` : esc(v);
 
 function draw() {
   document.title = 'เรซูเม่ ' + CV.name;
-  $('name').textContent = CV.name; $('role').textContent = CV.role; $('about').innerHTML = phrase(CV.about); $('note').textContent = CV.note;
-  $('contact').innerHTML = $('contact2').innerHTML = CV.contact.filter(c => c[1]).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${link(k, v)}</dd>`).join('');
+  $('name').textContent = CV.name; $('role').textContent = CV.role; $('about').innerHTML = phrase(CV.about); $('note').textContent = CV.note; $('note').hidden = !CV.note; $('about').hidden = !CV.about;
+  for (const k of ['main', 'pop']) CV.colors ? document.documentElement.style.setProperty('--' + k, CV.colors[k]) : document.documentElement.style.removeProperty('--' + k);
+  $('contact').innerHTML = $('contact2').innerHTML = CV.contact.map(([k, v], i) => v && `<dt>${esc(k)}</dt><dd data-p="contact.${i}.1">${link(k, v)}</dd>`).join('');
   $('contact2').querySelectorAll('a').forEach(a => a.tabIndex = -1);
   const photo = /^data:image\//.test(CV.photo) ? CV.photo : '';
   $('face').querySelector('img')?.remove(); $('face').firstElementChild.style.display = photo ? 'none' : '';
   if (photo) { const i = new Image(); i.alt = 'รูปถ่าย ' + CV.name; i.src = photo; $('face').append(i); }
   $('face').hidden = !CV.showFace; $('cv').classList.toggle('noface', !CV.showFace);
   const h = CV.headings;
-  $('work').innerHTML = `<h2>${esc(h.work)}</h2>` + CV.work.map(j => item(j)).join('');
-  $('skills').innerHTML = `<h2>${esc(h.skills)}</h2><dl class="sk">${CV.skills.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${phrase(b)}</dd>`).join('')}</dl>`;
-  $('study').innerHTML = `<h2>${esc(h.study)}</h2><div>${CV.study.map(j => `<h3>${phrase(j.role)}</h3><p>${phrase(j.at)}</p><p>${show(j.from)} ถึง ${show(j.to)}${j.note ? ' ' + phrase(j.note) : ''}</p>`).join('')}</div>`;
-  $('more').innerHTML = `<h2>${esc(CV.more.title)}</h2><div>${CV.more.items.map(([a, b]) => `<h3>${phrase(a)}</h3><p>${phrase(b)}</p>`).join('')}</div>`;
+  $('work').innerHTML = `<h2 data-p="headings.work">${esc(h.work)}</h2>` + CV.work.map(item).join('');
+  $('skills').innerHTML = `<h2 data-p="headings.skills">${esc(h.skills)}</h2><dl class="sk">${CV.skills.map(([a, b], i) => `<dt data-p="skills.${i}.0">${esc(a)}</dt><dd data-p="skills.${i}.1">${phrase(b)}</dd>`).join('')}</dl>`;
+  $('study').innerHTML = `<h2 data-p="headings.study">${esc(h.study)}</h2><div>${CV.study.map((j, i) => `<h3 data-p="study.${i}.role">${phrase(j.role)}</h3><p data-p="study.${i}.at">${phrase(j.at)}</p><p><span class="bit" data-go="study.${i}.from">${show(j.from)} ถึง ${show(j.to)}</span>${j.note ? ` <span class="bit" data-p="study.${i}.note">${esc(j.note)}</span>` : ''}</p>`).join('')}</div>`;
+  $('more').innerHTML = `<h2 data-p="more.title">${esc(CV.more.title)}</h2><div>${CV.more.items.map(([a, b], i) => `<h3 data-p="more.items.${i}.0">${phrase(a)}</h3>${b ? `<p data-p="more.items.${i}.1">${phrase(b)}</p>` : ''}`).join('')}</div>`;
   for (const [k, n] of [['work', CV.work.length], ['skills', CV.skills.length], ['study', CV.study.length], ['more', CV.more.items.length]]) $(k).hidden = !n;
   scale(); fit();
 }
 /* เส้นเวลา: ความยาวแท่งเท่ากับเวลาจริง งานที่ซ้อนกันลงคนละแถว */
 function scale() {
-  const all = [...CV.study.map(j => ({ ...j, study: 1 })), ...CV.work].sort((a, b) => idx(a.from) - idx(b.from));
+  const all = [...CV.study.map((j, i) => ({ ...j, study: 1, go: `study.${i}.short` })), ...CV.work.map((j, i) => ({ ...j, go: `work.${i}.short` }))].sort((a, b) => idx(a.from) - idx(b.from));
   $('scale').hidden = !CV.showScale || !all.length; if ($('scale').hidden) return;
   const a = Math.floor(idx(all[0].from) / 12) * 12, z = Math.max(...all.map(j => idx(j.to) + 1)), pos = m => (m - a) / (z - a) * 100, ends = [];
   const W = $('lanes').clientWidth;
   $('lanes').innerHTML = all.map(j => {
     const s = idx(j.from), e = idx(j.to) + 1; let row = ends.findIndex(x => x <= s); if (row < 0) row = ends.length; ends[row] = e;
-    return `<div class="bar ${j.study ? 'study' : ''} ${j.to ? '' : 'now'}" style="left:${pos(s)}%;width:calc(${pos(e) - pos(s)}% - 3px);top:${row * 35}px"><span>${esc(j.short || j.role)}</span></div>`;
+    return `<div class="bar ${j.study ? 'study' : ''} ${j.to ? '' : 'now'}" style="left:${pos(s)}%;width:calc(${pos(e) - pos(s)}% - 3px);top:${row * 35}px" data-go="${j.go}"><span>${esc(j.short || j.role)}</span></div>`;
   }).join('');
   /* จอแคบชื่องานไม่พอดีแท่ง: แยกงานละแถว แล้ววางชื่อไว้ข้างแท่ง */
   const bars = [...$('lanes').children];
@@ -184,11 +188,15 @@ function fit() {
   const page = 297 / 25.4 * 96; let s = 1;
   if (m.offsetHeight > page) c.add('tight');
   while (m.offsetHeight > page && s > .885) r.setProperty('--s', s -= .02);
-  if (m.offsetHeight > page) { r.setProperty('--s', 1); c.remove('tight'); }
+  const long = m.offsetHeight > page;
+  if (long) { r.setProperty('--s', 1); c.remove('tight'); }
+  /* เกินหน้าเดียว: หน้าถัดไปต้องมีขอบบน */
+  $('paper').textContent = long ? '@page{size:A4;margin:13mm 0}@page:first{margin-top:0}@media print{main{min-height:0}}' : '';
 }
 draw(); document.fonts && document.fonts.ready.then(() => { scale(); fit(); });
 addEventListener('resize', () => { scale(); fit(); });
-window.THIRA = { set(d) { CV = d; draw(); } };
+/* ช่องให้ตัวแก้ไขสั่งหน้านี้ */
+window.THIRA = { set(d) { CV = d; draw(); }, pages: () => innerWidth > 820 ? Math.ceil(($('cv').offsetHeight - 1) / (297 / 25.4 * 96)) : 0 };
 }
 </script>
 </body>

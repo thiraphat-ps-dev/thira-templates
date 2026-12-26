@@ -1,5 +1,5 @@
 // src/<name>.html    -> templates/<name>/index.html  (the page, self-contained)
-// editor/<name>.html -> templates/<name>/edit.html   (its editor, with the page inside)
+// editor/<name>.html -> templates/<name>/edit.html   (its editor, with the page and editor/core inside)
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
 const root = new URL('.', import.meta.url);
 const read = p => readFileSync(new URL(p, root), 'utf8');
@@ -18,5 +18,6 @@ for (const f of readdirSync(new URL('src/', root)).filter(f => f.endsWith('.html
   const data = page.match(/\/\*DATA\*\/([\s\S]*?)\/\*END\*\//);
   if (!data) throw new Error(f + ': no DATA block');
   const sample = new Function('return ' + data[1])();
-  put('edit.html', embed(read('editor/' + f), 'editor/' + f).replace('%TEMPLATE%', () => json(page)).replace('%DATA%', () => json(sample)));
+  const shell = read('editor/' + f).replace('%CORE_CSS%', () => read('editor/core/core.css')).replace('%CORE_JS%', () => read('editor/core/core.js'));
+  put('edit.html', embed(shell, 'editor/' + f).replace('%TEMPLATE%', () => json(page)).replace('%DATA%', () => json(sample)));
 }
