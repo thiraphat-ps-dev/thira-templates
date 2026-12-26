@@ -87,7 +87,7 @@ function shown() {
   panel.querySelectorAll('[data-line]').forEach(x => x.textContent = 'รวม ' + baht(t.lines[x.dataset.line]) + ' บาท');
 }
 const cfg = {
-  key: 'thira-templates:quotation', width: 900, photoMax: 500, pic: 'logo', base: BASE, pals: PALS, clean, fresh, secs: SECS, neu: NEW,
+  key: 'thira-templates:quotation', width: 900, photoMax: 500, pic: 'logo', owner: 'seller.name', base: BASE, pals: PALS, clean, fresh, secs: SECS, neu: NEW,
   mine: d => Array.isArray(d.items) && !!d.seller,
   label: () => [S.title, S.no, S.buyer.name].filter(Boolean).join('-'),
   form() { const c = S.colors || BASE; $('cerr').textContent = ratio(c.main, '#1a201f') < 4.5 ? 'สีสายวัดเข้มไป ตัวเลขจะอ่านยาก' : ratio(c.pop, '#ffffff') < 4.5 ? 'สีเส้นแบ่งอ่อนไป เลขรายการจะอ่านยาก' : ''; },

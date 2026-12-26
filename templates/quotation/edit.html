@@ -87,7 +87,7 @@ dialog h2{margin:0 0 6px;font-size:24px}
 <script>
 {
 /* ส่วนกลางของตัวแก้ไขทุกเทมเพลต: แต่ละตัวตั้งค่า cfg แล้วเรียก boot()
-   cfg: key, clean(x), fresh(), secs{}, neu{}, width, photoMax, form(), shown(api), input(f,d), act(a,p,i), blur(f,d), jump(p), pic (คีย์ของรูป), label() (ชื่อไฟล์), stage(frame), settled(doc), outs{}, warn() */
+   cfg: key, clean(x), fresh(), secs{}, neu{}, width, photoMax, form(), shown(api), input(f,d), act(a,p,i), blur(f,d), jump(p), pic (คีย์ของรูป), label() (ชื่อไฟล์), owner (คีย์ของชื่อเจ้าของงาน), stage(frame), settled(doc), outs{}, warn() */
 const $ = id => document.getElementById(id);
 const FONT = document.styleSheets[0].cssRules[0].style.getPropertyValue('src').match(/data:[^"')]+/)[0];
 const TPL = JSON.parse($('tpl').textContent).replace('%THIRA_' + 'SANS%', () => FONT);
@@ -273,7 +273,7 @@ function keys(e) {
 }
 document.addEventListener('keydown', keys);
 function boot() {
-  try { const t = localStorage.getItem(cfg.key); S = t ? cfg.clean(JSON.parse(t)) : cfg.fresh(); } catch { S = cfg.fresh(); }
+  try { const t = localStorage.getItem(cfg.key); S = t ? cfg.clean(JSON.parse(t)) : cfg.fresh(); const n = localStorage.getItem('thira-templates:name'); if (!t && n) put(cfg.owner || 'name', n.slice(0, 40)); /* ชื่อที่พิมพ์ไว้หน้ารวม */ } catch { S = cfg.fresh(); }
   $('undo').disabled = $('redo').disabled = true; open.add(Object.keys(cfg.secs)[0]); form();
   view.addEventListener('load', loaded); view.srcdoc = TPL; new ResizeObserver(size).observe($('stage'));
 }
@@ -328,7 +328,7 @@ function shown() {
   panel.querySelectorAll('[data-line]').forEach(x => x.textContent = 'รวม ' + baht(t.lines[x.dataset.line]) + ' บาท');
 }
 const cfg = {
-  key: 'thira-templates:quotation', width: 900, photoMax: 500, pic: 'logo', base: BASE, pals: PALS, clean, fresh, secs: SECS, neu: NEW,
+  key: 'thira-templates:quotation', width: 900, photoMax: 500, pic: 'logo', owner: 'seller.name', base: BASE, pals: PALS, clean, fresh, secs: SECS, neu: NEW,
   mine: d => Array.isArray(d.items) && !!d.seller,
   label: () => [S.title, S.no, S.buyer.name].filter(Boolean).join('-'),
   form() { const c = S.colors || BASE; $('cerr').textContent = ratio(c.main, '#1a201f') < 4.5 ? 'สีสายวัดเข้มไป ตัวเลขจะอ่านยาก' : ratio(c.pop, '#ffffff') < 4.5 ? 'สีเส้นแบ่งอ่อนไป เลขรายการจะอ่านยาก' : ''; },

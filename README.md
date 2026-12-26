@@ -2,6 +2,8 @@
 
 Thai-first templates that look finished before you touch them. Each one is a single HTML file with no dependencies and no network requests: open it, edit it, host it anywhere.
 
+Start at `index.html`: type a name and every template shows it, live. The editors pick the name up too.
+
 | Template | What it is |
 |---|---|
 | [coffee-shop](templates/coffee-shop/index.html) | One-page site for a café. The shop's roller shutter opens and closes with the real opening hours. |
@@ -22,6 +24,6 @@ In the coffee shop, opening hours always follow Thai time. Add `?at=2026-12-26T2
 
 ## Work on a template
 
-Edit `src/<name>.html` (the page) or `editor/<name>.html` (its editor; the parts every editor shares are in `editor/core/`), then run `node build.mjs`. It embeds the font and writes both into `templates/<name>/`.
+Edit `src/<name>.html` (the page) or `editor/<name>.html` (its editor; the parts every editor shares are in `editor/core/`), then run `node build.mjs`. It embeds the font and writes both into `templates/<name>/`. The front page is `gallery/index.html`, built into `index.html`; a new template needs its own panel and a `HOW` entry there.
 
 The embedded font is [Thira Sans](https://github.com/thiraphat-ps-dev/thira-sans), under the SIL Open Font License (`fonts/OFL.txt`).
