@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>เช้าพอดี ร้านกาแฟ</title>
+<meta name="description" content="ร้านกาแฟในตึกแถวหน้าตลาด ชงกาแฟสด อบขนมเองวันละสามรอบ">
+<meta name="theme-color" content="#a9dcea">
+<style>
+@font-face{font-family:"Thira Sans";src:url(%THIRA_SANS%) format("woff2");font-weight:100 700;font-display:swap}
+/* สีของร้าน: เปลี่ยนตรงนี้ที่เดียว ทั้งหน้าและตึกในภาพเปลี่ยนตาม */
+:root{
+  --wall:#f3a29b; --wall-dark:#dc7f7a; --wall-light:#ffc4bb;
+  --door:#0f4a40; --door-dark:#0a332d; --door-light:#2b6e60;
+  --yolk:#ffc72e; --sky:#a9dcea; --sky-low:#e3f4f3;
+  --ink:#0c2f29; --paper:#fff;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 "Thira Sans","Noto Sans Thai",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+h1{font-size:clamp(36px,4.3vw,58px);line-height:1.28}
+h2{font-size:clamp(30px,3.6vw,46px);line-height:1.3}
+h3{font-size:22px;line-height:1.4}
+p{text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.band{padding:clamp(56px,7vw,104px) max(5vw,20px)}
+.in{max-width:1240px;margin:auto}
+.keep{white-space:nowrap}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:8px 24px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--ink);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--ink);color:#fff}
+
+/* หน้าร้าน */
+.hero{position:relative;background:linear-gradient(var(--sky),var(--sky-low));overflow:hidden;transition:color .8s}
+.hero header{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1240px;margin:auto;padding-top:14px}
+.hero header>a{font-weight:700;font-size:23px;text-decoration:none;white-space:nowrap}
+nav{display:flex}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 clamp(8px,1.4vw,18px);font-weight:500;text-decoration:none;white-space:nowrap}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.say{position:relative;z-index:2;max-width:1240px;margin:auto;padding-top:clamp(24px,4.6vh,52px)}
+.say>*{max-width:min(41vw,560px)}
+.say p{margin-top:12px;font-size:18px}
+.say .state{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;margin-top:20px;font-size:18px}
+.state b{font-size:22px;font-weight:700}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.hero{padding:0 max(5vw,20px);height:clamp(690px,90vh,880px)}
+.scene{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.shutter{transition:transform 1.5s cubic-bezier(.6,.05,.25,1)}
+.hero.open .shutter{transform:translateY(-196px)}
+.dusk,.lamps{opacity:0;transition:opacity .8s}
+.night .dusk{opacity:.56}.night.open .in-door{opacity:0}.night .lamps{opacity:1}
+.hero.night{--sky:#16304f;--sky-low:#4a6c86;color:#fff}
+.night .btn{border-color:#fff}.night .btn.main{background:var(--yolk);border-color:var(--yolk);color:var(--ink)}
+.night :focus-visible{outline-color:#fff}
+#pull{cursor:pointer;outline:none}#pull .ring{opacity:0}#pull:focus-visible .ring{opacity:1}
+@media(max-width:1179px){
+  .hero{height:auto}
+  .say>*{max-width:620px}
+  .scene{position:relative;inset:auto;height:auto;width:max(100vw,880px);max-width:none;
+    margin:-60px calc(max(5vw,20px)*-1) 0;transform:translateX(min(0px,max(50vw - 566px,100vw - 880px)))}
+}
+
+/* แก้วเด่น */
+.star{background:var(--wall)}
+.cups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px;margin-top:36px}
+.cups svg{display:block;width:100%;max-width:290px;height:auto}
+.cups li>div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:10px}
+.cups .num{font-size:26px;font-weight:700}
+.cups p{font-size:16px;line-height:1.6}
+@media(max-width:1000px){.cups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.cups{gap:32px 14px}.cups h3{font-size:18px}.cups .num{font-size:20px}}
+
+/* เมนูทั้งหมด */
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(32px,6vw,88px);margin-top:28px}
+table{width:100%;border-collapse:collapse}
+caption{text-align:left;font-size:24px;font-weight:700;padding-bottom:4px}
+th{font-weight:500;text-align:left}
+td,thead th:not(:first-child){text-align:right;width:58px}
+thead th{font-size:15px;padding-bottom:6px}
+tbody th,tbody td{border-top:1.5px solid #cfdcd8;padding:11px 0}
+tbody td{font-weight:600;font-variant-numeric:tabular-nums}
+.none{color:#6b827c;font-weight:400}
+.menu+p{margin-top:28px}
+@media(max-width:800px){.menu{grid-template-columns:minmax(0,1fr)}}
+
+/* ขนมอบ */
+.bake{background:var(--yolk)}
+.trays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px;margin-top:36px}
+.trays svg{display:block;width:100%;height:auto}
+.trays .num{display:block;font-size:40px;font-weight:700;line-height:1.3;margin-top:14px}
+.trays strong{display:block;margin-top:4px;font-weight:600}
+.trays .wait .food{opacity:.2}
+@media(max-width:760px){.trays{grid-template-columns:minmax(0,1fr)}.trays li{display:grid;grid-template-columns:42% 1fr;gap:0 18px;align-items:center}.trays .num{font-size:30px;margin-top:0}}
+
+/* ที่นั่ง */
+.seat .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.seat svg{display:block;width:100%;height:auto;border-radius:14px}
+.seat dl{margin-top:22px}
+.seat dl div{display:grid;grid-template-columns:7em 1fr;gap:12px;padding:12px 0;border-top:1.5px solid #cfdcd8}
+.seat dt{font-weight:700}
+@media(max-width:860px){.seat .in{grid-template-columns:minmax(0,1fr)}}
+
+/* มาร้าน */
+.visit{background:var(--door);color:#fff}
+.visit .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(32px,7vw,110px)}
+.visit address{font-style:normal;font-size:20px;margin:18px 0 6px}
+.visit .btn{border-color:#fff}.visit .btn.main{background:var(--yolk);border-color:var(--yolk);color:var(--ink)}
+.visit :focus-visible{outline-color:var(--yolk)}
+.hours li{display:flex;justify-content:space-between;padding:9px 16px;border-radius:8px}
+.hours .today{background:var(--yolk);color:var(--ink);font-weight:700}
+@media(max-width:760px){.visit .in{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--door-dark);color:#fff;padding:22px max(5vw,20px);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<section class="hero" id="top">
+  <header>
+    <a href="#top" data-shop="name">เช้าพอดี</a>
+    <nav aria-label="เมนูหลัก"><a href="#menu">เมนู</a><a href="#bake">ขนมอบ</a><a href="#visit">มาร้าน</a></nav>
+  </header>
+  <div class="say">
+    <h1>ประตูเปิดเมื่อไร กาแฟพร้อมเมื่อนั้น</h1>
+    <p>ร้านกาแฟในตึกแถวหน้าตลาด ชงทีละแก้ว <span class="keep">อบขนมเองวันละสามรอบ</span></p>
+    <div class="state" role="status"><b id="now"></b><span id="next"></span></div>
+    <div class="go"><a class="btn main" href="#menu">ดูเมนู</a><a class="btn" data-map target="_blank" rel="noopener">เปิดแผนที่</a></div>
+  </div>
+
+  <svg class="scene" viewBox="0 0 1400 760" preserveAspectRatio="xMidYMax meet" role="group" aria-label="ภาพหน้าร้าน ตึกแถวสีชมพู ประตูม้วนเปิดปิดตามเวลาร้านจริง">
+    <defs>
+      <pattern id="ribs" width="20" height="14" patternUnits="userSpaceOnUse"><path fill="var(--door)" d="M0 0h20v14H0z"/><path fill="var(--door-light)" d="M0 1h20v3H0z"/><path fill="var(--door-dark)" d="M0 11h20v3H0z"/></pattern>
+      <pattern id="tin" width="16" height="60" patternUnits="userSpaceOnUse"><path fill="#7fa9a6" d="M0 0h16v60H0z"/><path fill="#9cc2bd" d="M2 0h6v60H2z"/></pattern>
+      <pattern id="pave" width="70" height="35" patternUnits="userSpaceOnUse"><path fill="#cfc9c4" d="M0 0h70v35H0z"/><path stroke="#b5aeaa" stroke-width="2" fill="none" d="M0 1h70M1 0v35"/></pattern>
+      <linearGradient id="room" x2="0" y2="1"><stop stop-color="#ffdf8a"/><stop offset="1" stop-color="#fff1c9"/></linearGradient>
+      <linearGradient id="pane" x2="1" y2="1"><stop stop-color="#d9f2f4"/><stop offset="1" stop-color="#7fb8c4"/></linearGradient>
+      <radialGradient id="glow"><stop stop-color="#ffdc7a" stop-opacity=".75"/><stop offset="1" stop-color="#ffdc7a" stop-opacity="0"/></radialGradient>
+      <clipPath id="mouth"><path d="M712 482h376v208H712z"/></clipPath>
+      <g id="win"><path fill="var(--wall-dark)" d="M-8-8h106v148H-8z"/><path fill="url(#pane)" d="M0 0h90v124H0z"/><path fill="#fff" opacity=".45" d="M8 124 52 0h16L24 124z"/><path stroke="#fff" stroke-width="5" fill="none" d="M2.500 2.500h85v119h-85zM45 0v124M0 40h90"/>
+        <path fill="var(--door)" d="M-34-2h32v128h-32zM92-2h32v128H92z"/><path stroke="var(--door-light)" stroke-width="3" d="M-29 8h22m-22 10h22m-22 10h22m-22 10h22m-22 10h22m-22 10h22m-22 10h22m-22 10h22m-22 10h22m-22 10h22m-22 10h22M97 8h22M97 18h22M97 28h22M97 38h22M97 48h22M97 58h22M97 68h22M97 78h22M97 88h22M97 98h22M97 108h22"/>
+        <path fill="var(--wall-light)" d="M-40 128h170v11H-40z"/></g>
+      <g id="pot"><path fill="#2f8a57" d="M0 0C-34-14-36-46-26-66-10-50-4-30 0 0 0-34 4-64 20-84 30-56 20-24 0 0 12-26 30-40 48-42 44-18 24-4 0 0"/><path fill="#1d6b45" d="M0 0C-16-10-34-14-50-8-38 6-18 8 0 0c4-30 10-54 20-84 4 30-4 60-20 84"/><path fill="#e9efec" d="M-24-4h48l-6 42h-36z"/><path fill="#b9c8c4" d="M6-4h18l-6 42H4z"/><path fill="#2f6fb0" d="M-24-4h48v6h-48z"/></g>
+    </defs>
+    <!-- ฟ้าและตึกไกล -->
+    <g fill="#fff" opacity=".7"><path transform="translate(74 118)" d="M470 226c-4-26 32-38 48-20 10-34 66-32 72 4 26-8 44 8 40 26H474z"/><path d="M1190 120c0-22 30-30 42-14 12-28 58-24 62 6 22-4 36 8 32 24h-134z"/></g>
+    <path fill="#8fc4cf" opacity=".6" d="M-1400 560h300v-30h200v44h260v-60h150v38h220v-22h130v30h210v-34h90v22h64v-58h84v40h110v-26h76v36h200v150H-1400z"/>
+    <!-- เสาไฟกับสายไฟ -->
+    <path stroke="#35514f" stroke-width="3" fill="none" d="M2800 212q-800 120-1400 0q-100 34-196 8Q1080 270 940 230M2800 236q-800 120-1400 0q-100 34-196 8Q1080 296 940 256M2800 262q-800 120-1400 0q-100 40-196 8"/>
+    <path fill="#a4a8a4" d="M1194 170h20v520h-20z"/><path fill="#7f8785" d="M1206 170h8v520h-8z"/><path fill="#5d6b69" d="M1166 214h76v9h-76zM1166 240h76v9h-76z"/>
+    <path fill="#5d6b69" d="M1172 262h26v46h-26z"/>
+    <!-- เพื่อนบ้าน -->
+    <path fill="#2f8a57" d="M-10 690c-16-70 18-120 62-112 14-46 84-46 100 0 52-10 84 50 66 112z"/><path fill="#1d6b45" d="M90 690c-8-52 28-78 60-66 40-22 78 14 68 66z"/>
+    <path fill="#cfe6d2" d="M262 580h420v110H262z"/><path fill="#a9ccb4" d="M610 580h72v110h-72z"/><path fill="url(#tin)" d="M244 546h440v40H232z"/><path fill="#4d7f7c" d="M232 586h450v7H232z"/>
+    <path fill="#8a9d9b" d="M290 606h150v84H290z"/><path stroke="#74878a" stroke-width="2" d="M302 606v84m12-84v84m12-84v84m12-84v84m12-84v84m12-84v84m12-84v84m12-84v84m12-84v84m12-84v84m12-84v84"/>
+    <path fill="#5f9fb0" d="M480 612h100v46H480z"/><path stroke="#fff" stroke-width="4" fill="none" d="M480 612h100v46H480zM530 612v46"/>
+    <path fill="#f4dd9a" d="M1236 330h200v360h-200z"/><path fill="#d9bd74" d="M1236 330h34v360h-34z"/><path fill="#fff0c2" d="M1228 318h210v14h-210z"/><path fill="#7fb2b8" d="M1300 380h70v90h-70z"/><path fill="#9c8f86" d="M1290 540h120v150h-120z"/><path stroke="#857a72" stroke-width="3" d="M1290 560h120m-120 18h120m-120 18h120m-120 18h120m-120 18h120m-120 18h120m-120 18h120"/>
+    <!-- ตึกของร้าน -->
+    <path fill="var(--wall)" d="M680 168h440v522H680z"/><path fill="var(--wall-dark)" d="M1096 168h24v522h-24z"/><path fill="var(--wall-light)" d="M680 168h12v522h-12z"/>
+    <path fill="var(--wall-light)" d="M668 160h464v16H668z"/><path fill="var(--wall-dark)" d="M680 176h440v7H680z"/>
+    <path fill="var(--wall)" d="M800 160q0-20 30-20 20-36 70-36t70 36q30 0 30 20z"/><path fill="none" stroke="var(--wall-light)" stroke-width="7" d="M800 158q0-18 30-18 20-36 70-36t70 36q30 0 30 18"/>
+    <circle cx="900" cy="140" r="17" fill="var(--yolk)"/><path stroke="var(--yolk)" stroke-width="4" stroke-linecap="round" d="M872 140h-8m72 0h-8M880 121l-5-5m45 5 5-5"/>
+    <use href="#win" x="726" y="212"/><use href="#win" x="855" y="212"/><use href="#win" x="984" y="212"/>
+    <!-- ภายในร้าน -->
+    <g clip-path="url(#mouth)">
+      <path fill="url(#room)" d="M712 482h376v208H712z"/><path fill="#f0c86c" d="M712 662h376v28H712z"/>
+      <path fill="#8b5a3c" d="M890 548h176v6H890zM890 580h176v5H890z"/>
+      <g><path fill="#fff" d="M898 530h14v18h-14zM918 534h12v14h-12zM936 530h14v18h-14z"/><path fill="#d2574c" d="M964 526h16v22h-16z"/><path fill="#2f6fb0" d="M986 526h16v22h-16z"/><path fill="var(--door)" d="M1008 526h16v22h-16z"/><path fill="#6d4028" d="M1034 522h22v26h-22zM900 562h16v18h-16zM922 562h16v18h-16z"/><path fill="#fff" d="M1020 566h12v14h-12zM1038 566h12v14h-12z"/></g>
+      <path fill="var(--door)" d="M730 524h84v64h-84z"/><path stroke="#fff" stroke-width="3" opacity=".85" d="M740 538h40m22 0h4m-66 12h48m14 0h4m-66 12h34m28 0h4m-66 12h44m18 0h4"/>
+      <!-- บาริสต้า -->
+      <path fill="#fff" d="M936 626c-2-24 6-34 26-34s28 10 26 34z"/><path fill="var(--wall-dark)" d="M948 602h28v26h-28z"/><path fill="#c98d64" d="M955 582h14v14q-7 7-14 0z"/><circle cx="962" cy="574" r="14" fill="#dba27a"/><path fill="#26201e" d="M947 576c-3-22 32-24 30-1-6-2-10-5-12-9-4 6-10 9-18 10"/><circle cx="975" cy="560" r="6" fill="#26201e"/>
+      <!-- เคาน์เตอร์ เครื่องชง -->
+      <path fill="#fff" d="M862 624h226v10H862z"/><path fill="var(--wall)" d="M870 634h218v56H870z"/><path fill="var(--wall-dark)" d="M870 634h218v6H870z"/><g fill="#fff"><path d="M884 652l9-4 4 8-9 4zM916 668l8-3 4 7-8 3zM946 650l10 2-3 7-9-2zM980 670l8-4 5 7-9 3zM1010 652l9-2 2 8-8 2zM1046 668l8-4 4 8-9 3z"/><path fill="var(--door)" d="M900 672l6-3 3 6-6 2zM930 652l6 2-2 5-6-2zM966 660l6-3 3 6-6 2zM1030 656l6-3 3 6-6 2zM1066 652l6 2-2 5-6-2z"/></g>
+      <path fill="#d6dddc" d="M1002 586h70v14h-70zM1008 600h12v24h-12zM1056 600h12v24h-12z"/><path fill="#99a6a5" d="M1020 600h36v18h-36zM1002 598h70v4h-70z"/><path fill="#3c4a49" d="M1026 602h8v8h-8zM1044 602h8v8h-8zM1000 620h74v5h-74z"/><path fill="#fff" d="M1024 612h10v8h-10zM1042 612h10v8h-10z"/>
+      <path fill="#fff" d="M876 606h16l-2 18h-12z"/><path fill="#8a4b2a" d="M877 611h14l-1 12h-12z"/>
+      <!-- โต๊ะ เก้าอี้ -->
+      <path fill="#fff" d="M734 636h72v7h-72z"/><path stroke="#35514f" stroke-width="5" d="M770 643v40m-18 0h36"/><path stroke="#8b5a3c" stroke-width="5" fill="none" d="M724 622v62m0-32h22v32M816 622v62m0-32h-22v32"/>
+      <!-- โคมไฟ -->
+      <path stroke="#35514f" stroke-width="2" d="M770 482v34M850 482v26M930 482v24M1040 482v22"/><g fill="var(--wall-dark)"><path d="M756 526q14-22 28 0zM836 518q14-22 28 0zM916 516q14-22 28 0zM1026 514q14-22 28 0z"/></g><circle cx="930" cy="518" r="5" fill="#fff"/><circle cx="1040" cy="516" r="5" fill="#fff"/><circle cx="770" cy="528" r="5" fill="#fff"/><circle cx="850" cy="520" r="5" fill="#fff"/>
+    </g>
+    <!-- ประตูม้วน -->
+    <g id="pull" role="button" tabindex="0" aria-label="ดึงประตูม้วน">
+      <path fill="#000" opacity="0" d="M712 482h376v208H712z"/>
+      <g clip-path="url(#mouth)"><g class="shutter"><path fill="url(#ribs)" d="M712 482h376v200H712z"/><path fill="var(--door-dark)" d="M712 680h376v10H712z"/><path fill="var(--yolk)" d="M870 674h60v8h-60z"/>
+        <g text-anchor="middle" font-weight="700"><rect x="776" y="536" width="248" height="84" rx="8" fill="#fff"/><text x="900" y="572" font-size="26" fill="var(--ink)" id="s1"></text><text x="900" y="602" font-size="19" font-weight="500" fill="var(--ink)" id="s2"></text></g></g></g>
+      <path class="ring" fill="none" stroke="#fff" stroke-width="6" d="M718 500h364v184H718z"/>
+    </g>
+    <path fill="var(--door-dark)" d="M704 474h8v216h-8zM1088 474h8v216h-8z"/>
+    <!-- ป้ายกับกันสาด -->
+    <path fill="var(--door-dark)" d="M692 378h424v70H692z"/><path fill="var(--door)" d="M692 374h416v68H692z"/><path fill="none" stroke="var(--yolk)" stroke-width="3" d="M700 382h400v52H700z"/>
+    <text x="900" y="422" text-anchor="middle" font-size="38" font-weight="700" fill="var(--yolk)" id="sign">เช้าพอดี</text>
+    <g id="awn"></g>
+    <!-- ฟุตบาท -->
+    <path fill="url(#pave)" d="M-1400 690h4200v52h-4200z"/><path fill="#8f8986" d="M-1400 738h4200v22h-4200z"/><path fill="#fff" d="M-1400 734h4200v7h-4200z"/><path fill="#d2574c" d="M0 734h60v7H0zM120 734h60v7h-60zM240 734h60v7h-60zM360 734h60v7h-60zM480 734h60v7h-60zM600 734h60v7h-60zM1200 734h60v7h-60zM1320 734h60v7h-60z"/>
+    <path fill="#0c2f29" opacity=".18" d="M690 690h446l30 14H720z"/>
+    <use href="#pot" x="700" y="664"/><use href="#pot" x="1112" y="664"/><use href="#pot" transform="translate(1152 676) scale(.72)"/>
+    <!-- มอเตอร์ไซค์ -->
+    <g transform="translate(470 640)"><ellipse cx="78" cy="68" rx="100" ry="7" fill="#0c2f29" opacity=".2"/><g fill="#263b39"><circle cx="14" cy="44" r="23"/><circle cx="142" cy="44" r="23"/></g><g fill="#c9d3d1"><circle cx="14" cy="44" r="13"/><circle cx="142" cy="44" r="13"/></g><path fill="#fff" d="M118 38 128-14h12l10 48q-20-6-32 4"/><path fill="#d2574c" d="M-8 24q22-20 46-4l14 22h46l24-46 10 4-18 58H44Q40 18-8 24"/><path fill="#a63e36" d="M52 42h46l10-18 4 34H44z"/><path fill="#26201e" d="M4 6q34-10 74-2l-4 14H20Q6 18 4 6"/><path stroke="#263b39" stroke-width="5" stroke-linecap="round" fill="none" d="m134-12-18-10m-2 0h14M142 44 132-6"/><path fill="var(--yolk)" d="M136-6h12v12h-9z"/></g>
+    <!-- แมวหน้าร้าน -->
+    <g transform="translate(838 704)"><path fill="none" stroke="#e88a32" stroke-width="7" stroke-linecap="round" d="M50 2q26 2 22-16"/><path fill="#f3a04a" d="M0 6c-6-22 10-30 30-28 20 0 30 12 26 28z"/><path fill="#f3a04a" d="M-14-20-13-38-3-31H7l10-7 1 18Q14-6 2-6T-14-20"/><path stroke="#c96d20" stroke-width="3" stroke-linecap="round" d="M28-21v8m9-6v8m9-4v7M2-31v5"/><path stroke="#26201e" stroke-width="2" stroke-linecap="round" fill="none" d="M-7-20q3 3 6 0m6 0q3 3 6 0"/><path fill="#fff" d="M-4 1h16v6H-4z"/></g>
+    <!-- กลางคืน: เงามืดทับทั้งภาพ เว้นช่องประตูไว้เมื่อร้านเปิด -->
+    <g pointer-events="none"><path class="dusk" fill="#0b1e3c" fill-rule="evenodd" d="M-1400-900h4200v1660h-4200zM712 494v196h376V494z"/><path class="dusk in-door" fill="#0b1e3c" d="M712 494h376v196H712z"/>
+    <g class="lamps"><path fill="#ffd978" d="M731 217h38v33h-38zM773 217h38v33h-38zM731 254h38v77h-38zM773 254h38v77h-38zM989 217h38v33h-38zM1031 217h38v33h-38zM989 254h38v77h-38zM1031 254h38v77h-38z"/><use href="#sign"/><path fill="none" stroke="#5d6b69" stroke-width="6" d="M1204 330h-50"/><circle cx="1144" cy="338" r="90" fill="url(#glow)"/><path fill="#fff3c4" d="M1130 332h30l-5 10h-20z"/></g></g>
+  </svg>
+</section>
+
+<section class="band star" id="menu"><div class="in">
+  <h2>สี่แก้วที่คนสั่งบ่อย</h2>
+  <ul class="cups" id="cups"></ul>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>เมนูทั้งหมด</h2>
+  <div class="menu" id="list"></div>
+  <p>ราคาเป็นบาท เปลี่ยนเป็นนมโอ๊ตเพิ่ม 15 บาท นำแก้วมาเองลด 5 บาท</p>
+</div></section>
+
+<section class="band bake" id="bake"><div class="in">
+  <h2>ขนมออกจากเตาวันละสามรอบ</h2>
+  <ul class="trays" id="trays"></ul>
+</div></section>
+
+<section class="band seat"><div class="in">
+  <svg viewBox="0 0 680 500" role="img" aria-label="ที่นั่งริมหน้าต่างในร้าน มีเก้าอี้สามตัวและแมวนอนบนเคาน์เตอร์">
+    <path fill="var(--wall-light)" d="M0 0h680v500H0z"/><path fill="var(--wall)" d="M0 330h680v170H0z"/><path fill="var(--wall-dark)" d="M0 452h680v48H0z"/>
+    <path fill="var(--door)" d="M44 34h592v262H44z"/><path fill="var(--sky)" d="M58 48h564v234H58z"/><path fill="#fff" opacity=".8" d="M110 120c0-20 28-26 38-10 10-24 50-20 54 6 18-2 30 8 26 20H112z"/>
+    <path fill="#f4dd9a" d="M330 110h190v172H330z"/><path fill="#d9bd74" d="M494 110h26v172h-26z"/><path fill="#fff0c2" d="M322 100h206v12H322z"/><path fill="#7fb2b8" d="M356 134h40v54h-40zM426 134h40v54h-40z"/><path fill="var(--door-light)" d="M346 216h140v66H346z"/><path fill="#fff" d="M338 206h156v14H338z"/><path fill="#cfe6d2" d="M520 160h102v122H520z"/><path fill="#7fa9a6" d="M512 150h110v14H512z"/>
+    <path fill="#2f8a57" d="M58 282v-60c22-26 58-14 62 8 34-16 66 10 58 52z"/><path fill="#1d6b45" d="M96 282c0-30 30-42 48-24 24-6 38 8 34 24z"/>
+    <path fill="#fff" opacity=".28" d="M150 282 262 48h50L200 282zM230 282 342 48h14L244 282z"/><path fill="var(--door)" d="M240 48h12v234h-12zM430 48h12v234h-12z"/>
+    <g><path stroke="#35514f" stroke-width="3" d="M150 0v66M340 0v50M530 0v66"/><path fill="var(--yolk)" d="M112 100q38-68 76 0zM302 84q38-68 76 0zM492 100q38-68 76 0z"/><path fill="#fff" d="M136 100h28q-14 16-28 0M326 84h28q-14 16-28 0M516 100h28q-14 16-28 0"/></g>
+    <path fill="#b57a4d" d="M0 310h680v20H0z"/><path fill="#d79c69" d="M0 304h680v9H0z"/><path fill="#8b5a3c" d="M0 330h680v6H0z"/>
+    <!-- แมว -->
+    <path fill="#f3a04a" d="M472 306c-6-36 28-50 66-46 38 2 58 20 54 46z"/><path fill="#f3a04a" d="m462 272-2-26 16 9h16l14-9 2 24q-2 26-24 26t-22-24"/><path stroke="#c96d20" stroke-width="5" stroke-linecap="round" d="M530 263v14m16-13v14m16-9v13M484 256v8"/><path stroke="#26201e" stroke-width="2.500" stroke-linecap="round" fill="none" d="M470 276q5 4 10 0m10 0q5 4 10 0"/><path stroke="#e88a32" stroke-width="11" stroke-linecap="round" fill="none" d="M588 300q-40 8-82 2"/>
+    <!-- โน้ตบุ๊กกับแก้ว -->
+    <path fill="#dfe6e5" d="M282 236h116l8 66H290z"/><path fill="#b9c8c4" d="M272 300h140v6H272z"/><circle cx="346" cy="268" r="7" fill="#fff"/>
+    <path fill="#fff" opacity=".9" d="M186 246h44l-5 60h-34z"/><path fill="#8a4b2a" d="M188 262h40l-2 22h-36z"/><path fill="#f3dcc0" d="M190 284h36l-2 19h-32z"/><path stroke="var(--door)" stroke-width="4" d="m212 290 8-60"/>
+    <path fill="#fff" d="M428 352h44v30h-44z"/><path fill="#35514f" d="M438 362h4v9h-4zM446 362h4v9h-4zM458 362h4v9h-4z"/><path stroke="#fff" stroke-width="4" fill="none" d="M406 304q34 18 32 58"/>
+    <g id="stools"></g>
+  </svg>
+  <div><h2>นั่งนานได้ <span class="keep">ริมหน้าต่างมีปลั๊ก</span></h2>
+    <dl><div><dt>ที่นั่ง</dt><dd>ชั้นล่าง 14 ที่ ชั้นบน 18 ที่ <span class="keep">โต๊ะใหญ่นั่งได้หกคน</span></dd></div>
+    <div><dt>ทำงาน</dt><dd>ไวไฟฟรี ปลั๊กที่เคาน์เตอร์หน้าต่างและทุกโต๊ะชั้นบน</dd></div>
+    <div><dt>จอดรถ</dt><dd>มอเตอร์ไซค์จอดหน้าร้าน รถยนต์จอดลานตลาด <span class="keep">เดิน 3 นาที</span></dd></div>
+    <div><dt>สัตว์เลี้ยง</dt><dd>เข้าได้ที่ชั้นล่าง ใส่สายจูงด้วย แมวส้มเป็นเจ้าที่</dd></div></dl></div>
+</div></section>
+
+<section class="band visit" id="visit"><div class="in">
+  <div><h2>แวะมาที่ร้าน</h2>
+    <address data-shop="address"></address>
+    <p>โทร <a class="num" data-tel></a></p>
+    <div class="go"><a class="btn main" data-map target="_blank" rel="noopener">เปิดแผนที่</a><a class="btn" data-tel-btn>โทรหาร้าน</a></div></div>
+  <ul class="hours" id="hours" aria-label="เวลาเปิดปิด"></ul>
+</div></section>
+<footer><div class="in"><span id="date"></span><span>ชื่อร้าน ราคา และที่อยู่ในหน้านี้เป็นตัวอย่าง</span></div></footer>
+
+<script>
+/* ข้อมูลร้าน: แก้ตรงนี้ ป้ายหน้าร้าน ประตู เมนู และตารางเวลาเปลี่ยนตาม */
+const SHOP = {
+  name: 'เช้าพอดี',
+  address: '27 ถนนตลาดเก่า ตำบลในเมือง อำเภอเมือง',
+  phone: '02-555-0127',
+  // เริ่มจากวันอาทิตย์ ใส่ null ในวันที่หยุด
+  hours: [['07:00','18:00'], null, ['06:30','17:00'], ['06:30','17:00'], ['06:30','17:00'], ['06:30','17:00'], ['07:00','18:00']],
+  // ชั้นในแก้ว ไล่จากก้นแก้วขึ้นบน: [ชื่อ, สี, สัดส่วน]
+  stars: [
+    { name:'เอสเย็น', price:60, note:'เข้ม หวานมัน แบบร้านกาแฟไทย', layers:[['นมข้น','#f6e3bd',18],['กาแฟเข้ม','#6b3519',57],['นมสด','#fff6e6',25]] },
+    { name:'ส้มกาแฟ', price:85, note:'น้ำส้มคั้นสดกับเอสเปรสโซสองช็อต', layers:[['น้ำส้ม','#ff9d1c',62],['เอสเปรสโซ','#4a2110',38]] },
+    { name:'ลาเต้เย็น', price:70, note:'นมเยอะ กาแฟนุ่ม ไม่ใส่น้ำตาล', layers:[['นมสด','#fff4e2',60],['เอสเปรสโซ','#70391b',40]] },
+    { name:'ชาไทย', price:55, note:'ชงจากใบชา ไม่ใช้ผงสำเร็จ', layers:[['ชาไทย','#e8641b',74],['นมสด','#fff1dc',26]] },
+  ],
+  menu: [
+    { title:'กาแฟ', cols:['ร้อน','เย็น'], items:[['เอสเปรสโซ',50,null],['อเมริกาโน',55,60],['ลาเต้',65,70],['คาปูชิโน',65,70],['มอคค่า',70,75],['เอสเย็น',null,60],['ส้มกาแฟ',null,85]] },
+    { title:'ชาและอื่นๆ', cols:['ร้อน','เย็น'], items:[['ชาไทย',50,55],['ชามะนาว',null,55],['มัทฉะลาเต้',75,80],['โกโก้',60,65],['นมสดน้ำผึ้ง',50,55],['น้ำส้มคั้น',null,65],['โซดาบ๊วย',null,55]] },
+  ],
+  bakes: [
+    { at:'07:00', name:'ขนมปังสังขยา', note:'สังขยาใบเตยกวนเอง ชิ้นละ 35 บาท', art:'toast' },
+    { at:'10:00', name:'บันเนยสด', note:'เนื้อนุ่ม หน้าเงา ชิ้นละ 40 บาท', art:'bun' },
+    { at:'13:30', name:'เค้กกล้วยหอม', note:'ใช้กล้วยสุกงอม ชิ้นละ 55 บาท', art:'cake' },
+  ],
+};
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+/* กันคำพวกนี้ขาดกลางบรรทัด */
+const keep = s => esc(s).replace(/ชิ้นละ \S+ บาท|เอสเปรสโซ/g, '<span class="keep">$&</span>');
+const DAYS = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+const min = t => { const [h, m] = t.split(':'); return h * 60 + +m; };
+const span = m => (m >= 60 ? Math.floor(m / 60) + ' ชั่วโมง ' : '') + (m % 60 ? m % 60 + ' นาที' : '');
+
+/* เวลาไทยเสมอ ไม่ว่าคนดูอยู่ที่ไหน; ลองเวลาอื่นได้ด้วย ?at=2026-12-26T20:00 */
+const at = new URLSearchParams(location.search).get('at');
+const fake = at ? Date.parse(at + ':00+07:00') : NaN;
+const clock = () => { const d = new Date((isNaN(fake) ? Date.now() : fake) + 252e5); return { day: d.getUTCDay(), m: d.getUTCHours() * 60 + d.getUTCMinutes(), d }; };
+function status() {
+  const { day, m } = clock(), today = SHOP.hours[day];
+  if (today && m >= min(today[0]) && m < min(today[1])) return { open: true, left: min(today[1]) - m, until: today[1] };
+  for (let i = 0; i < 8; i++) {
+    const h = SHOP.hours[(day + i) % 7];
+    if (h && (i || m < min(h[0]))) return { open: false, when: (i === 0 ? 'วันนี้' : i === 1 ? 'พรุ่งนี้' : 'วัน' + DAYS[(day + i) % 7]) + ' ' + h[0] + ' น.' };
+  }
+  return { open: false, when: '' };
+}
+
+const hero = $('top'); let pulled = null;
+function paint() {
+  const s = status(), { day, m, d } = clock();
+  $('now').textContent = s.open ? 'ตอนนี้ร้านเปิดอยู่' : 'ตอนนี้ร้านปิด';
+  $('next').textContent = s.open ? (s.left <= 60 ? `อีก ${span(s.left)}ปิด` : `ถึง ${s.until} น.`) : s.when && `เปิดอีกที${s.when}`;
+  $('s1').textContent = s.open ? 'แอบปิดแป๊บเดียว' : 'ปิดแล้ว';
+  $('s2').textContent = s.open ? 'แตะเพื่อเปิดประตู' : s.when && `เจอกัน${s.when}`;
+  const up = pulled ?? s.open;
+  hero.classList.toggle('open', up);
+  hero.classList.toggle('night', m >= 1110 || m < 345);
+  $('pull').setAttribute('aria-label', up ? 'ดึงประตูม้วนลง' : 'ดันประตูม้วนขึ้น');
+  $('hours').innerHTML = [1,2,3,4,5,6,0].map(i => `<li${i === day ? ' class="today" aria-current="date"' : ''}><span>${DAYS[i]}</span><span class="num">${SHOP.hours[i] ? SHOP.hours[i].map(esc).join(' ถึง ') + ' น.' : 'หยุด'}</span></li>`).join('');
+  $('trays').innerHTML = SHOP.bakes.map(b => {
+    const left = min(b.at) - m, wait = s.open && left > 0;
+    return `<li class="${wait ? 'wait' : ''}">${tray(b.art)}<div><span class="num">${esc(b.at)} น.</span><h3>${esc(b.name)}</h3><p>${keep(b.note)}</p>${s.open ? `<strong>${wait ? 'อีก ' + span(left) + 'ออกจากเตา' : 'ออกจากเตาแล้ววันนี้'}</strong>` : ''}</div></li>`;
+  }).join('');
+  $('date').textContent = 'วัน' + new Intl.DateTimeFormat('th-TH-u-ca-buddhist', { day:'numeric', month:'long', timeZone:'UTC' }).format(d).replace(/^/, DAYS[day] + 'ที่ ') + ' ' + (d.getUTCFullYear() + 543);
+}
+
+/* แก้วเย็น: วาดจากชั้นใน SHOP.stars */
+function glass(g, i) {
+  let y = 0; const top = 74, h = 196, stops = [], tags = [];
+  for (const [label, color, part] of g.layers) {
+    stops.push([y ? y + 5 : 0, color], [y + part < 100 ? y + part - 5 : 100, color]);
+    const ty = top + h - (y + part / 2) / 100 * h;
+    tags.push(`<path stroke="var(--ink)" stroke-width="2" d="M${166 + (270 - ty) * .07} ${ty}H198"/><circle cx="${166 + (270 - ty) * .07}" cy="${ty}" r="4.500" fill="#fff" stroke="var(--ink)" stroke-width="2"/><text x="204" y="${ty + 6}" font-size="18" font-weight="600" fill="var(--ink)">${esc(label)}</text>`);
+    y += part;
+  }
+  const ice = [[74,82,-12],[116,78,14],[88,120,20],[128,122,-8]].map(([x, yy, r]) => `<g transform="rotate(${r} ${x + 17} ${yy + 17})"><rect x="${x}" y="${yy}" width="34" height="34" rx="7" fill="#fff" opacity=".3"/><path d="M${x + 6} ${yy + 24}V${yy + 7}h15" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75"/></g>`).join('');
+  return `<svg viewBox="0 0 300 310" role="img" aria-label="${esc(g.name)} มี${esc(g.layers.map(l => l[0]).join(' '))}"><defs><linearGradient id="g${i}" x1="0" y1="1" x2="0" y2="0">${stops.map(([o, c]) => `<stop offset="${o}%" stop-color="${esc(c)}"/>`).join('')}</linearGradient><clipPath id="c${i}"><path d="M54 74h136l-16 184q-1 12-12 12H82q-11 0-12-12z"/></clipPath></defs>
+  <ellipse cx="136" cy="280" rx="86" ry="13" fill="var(--wall-dark)"/>
+  <path d="M46 46h152l-19 214q-2 18-18 18H83q-16 0-18-18z" fill="#fff" opacity=".42"/>
+  <g clip-path="url(#c${i})"><path fill="url(#g${i})" d="M40 74h170v200H40z"/>${ice}<path fill="#000" opacity=".09" d="M160 70h40l-20 210h-38z"/></g>
+  <ellipse cx="122" cy="74" rx="68" ry="6" fill="#fff" opacity=".35"/>
+  <path stroke="var(--door)" stroke-width="9" stroke-linecap="round" d="m140 72 18-60"/><path stroke="var(--door-light)" stroke-width="3" stroke-linecap="round" d="m138 70 17-57"/>
+  <path d="M66 62l15 186" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/><path d="M46 46h152" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#fff" opacity=".8"><circle cx="100" cy="196" r="3"/><circle cx="92" cy="226" r="4"/><circle cx="150" cy="214" r="3"/><circle cx="118" cy="244" r="3"/><circle cx="142" cy="176" r="2.500"/></g>${tags.join('')}</svg>`;
+}
+
+/* ถาดเคลือบ มองจากด้านบน */
+const FOOD = {
+  toast: '<g transform="scale(.9)"><path fill="#a85f26" d="M-40-30q-8-20 14-20h52q22 0 14 20v62q0 8-8 8h-64q-8 0-8-8z"/><path fill="#f5cf8e" d="M-34-31q-5-13 10-13h48q15 0 10 13v58q0 6-6 6h-56q-6 0-6-6z"/><path fill="#6fae3c" d="M-26-22c8-14 42-14 50-2 8 14 2 40-8 46-14 6-38 4-42-6s-6-28 0-38"/><path fill="none" stroke="#b9dc7f" stroke-width="5" stroke-linecap="round" d="M-16-16q10-8 24-5"/></g>',
+  bun: '<circle r="43" fill="#a4551c"/><circle cy="-3" r="40" fill="#d98232"/><circle cx="-5" cy="-8" r="30" fill="#eda24b"/><path fill="none" stroke="#ffe0a3" stroke-width="7" stroke-linecap="round" d="M-24-14q6-16 22-18"/><path fill="#fff3b8" d="m2-6 20-5 5 16-20 5z"/><path fill="#f2d873" d="m7 10 20-5v5l-20 5z"/>',
+  cake: '<path fill="#6f3b1a" d="M-40-24q0-20 20-20h40q20 0 20 20v58q0 6-6 6h-68q-6 0-6-6z"/><path fill="#d79a55" d="M-33-22q0-15 15-15h36q15 0 15 15v50q0 5-5 5h-56q-5 0-5-5z"/><circle r="19" cy="-6" fill="#fbe7a6"/><circle r="13" cy="-6" fill="#f3d47c"/><path stroke="#6f3b1a" stroke-width="3" stroke-linecap="round" d="M-4-8v3m8-3v3M0-1v2"/><g fill="#8c5426"><circle cx="-22" cy="20" r="3"/><circle cx="20" cy="22" r="3"/><circle cx="-2" cy="25" r="2"/><circle cx="24" cy="-24" r="2.500"/></g>',
+};
+const tray = k => `<svg viewBox="0 0 380 270" aria-hidden="true"><rect x="12" y="20" width="360" height="244" rx="30" fill="#b98500" opacity=".45"/><rect x="6" y="8" width="360" height="244" rx="30" fill="#2563a8"/><rect x="13" y="15" width="346" height="230" rx="25" fill="#fff"/><rect x="30" y="32" width="312" height="196" rx="16" fill="#e4ecec"/><path fill="#fff" d="M46 38h280q10 0 10 10v170q0 4-4 4H46q-10 0-10-10V48q0-10 10-10"/><g class="food">${[0,1,2,3,4,5].map(i => `<g transform="translate(${88 + i % 3 * 98} ${85 + (i > 2) * 92}) rotate(${[-5,4,-2,6,-4,3][i]})"><ellipse cx="5" cy="9" rx="44" ry="40" fill="#0c2f29" opacity=".14"/>${FOOD[k] || FOOD.bun}</g>`).join('')}</g></svg>`;
+
+$('cups').innerHTML = SHOP.stars.map((g, i) => `<li>${glass(g, i)}<div><h3>${esc(g.name)}</h3><span class="num">${esc(g.price)}.-</span></div><p>${keep(g.note)}</p></li>`).join('');
+$('list').innerHTML = SHOP.menu.map(t => `<table><caption>${esc(t.title)}</caption><thead><tr><th scope="col">รายการ</th>${t.cols.map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.items.map(([n, ...p]) => `<tr><th scope="row">${esc(n)}</th>${p.map(x => x == null ? '<td class="none" aria-label="ไม่มี">–</td>' : `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`).join('');
+$('awn').innerHTML = Array.from({ length: 14 }, (_, i) => { const a = 700 + i * 400 / 14, w = 400 / 14, b = 684 + i * 432 / 14, v = 432 / 14; return `<path fill="${i % 2 ? '#fff' : 'var(--yolk)'}" d="M${a} 448h${w}L${b + v} 484v8a${v / 2} 10 0 0 1-${v} 0v-8z"/><path fill="#0c2f29" opacity=".13" d="M${b} 484h${v}v8a${v / 2} 10 0 0 1-${v} 0z"/>`; }).join('');
+$('stools').innerHTML = [130, 340, 560].map(x => `<path stroke="#35514f" stroke-width="7" stroke-linecap="round" d="M${x - 22} 398 ${x - 36} 484M${x + 22} 398 ${x + 36} 484M${x - 30} 450h60"/><rect x="${x - 46}" y="382" width="92" height="20" rx="10" fill="var(--yolk)"/><rect x="${x - 46}" y="392" width="92" height="10" rx="5" fill="#d99a00"/>`).join('');
+document.querySelectorAll('[data-shop]').forEach(e => e.textContent = SHOP[e.dataset.shop]);
+$('sign').textContent = SHOP.name; document.title = SHOP.name + ' ร้านกาแฟ';
+document.querySelectorAll('[data-map]').forEach(e => e.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(SHOP.name + ' ' + SHOP.address));
+document.querySelectorAll('[data-tel],[data-tel-btn]').forEach(e => { e.href = 'tel:' + SHOP.phone.replace(/\D/g, ''); if ('tel' in e.dataset) e.textContent = SHOP.phone; });
+const pull = () => { pulled = !hero.classList.contains('open'); paint(); };
+$('pull').addEventListener('click', pull);
+$('pull').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pull(); } });
+paint(); setInterval(paint, 30000);
+}
+</script>
+</body>
+</html>
