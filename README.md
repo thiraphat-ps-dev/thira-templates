@@ -6,6 +6,7 @@ Thai-first templates that look finished before you touch them. Each one is a sin
 |---|---|
 | [coffee-shop](templates/coffee-shop/index.html) | One-page site for a café. The shop's roller shutter opens and closes with the real opening hours. |
 | [resume](templates/resume/index.html) | One-page A4 resume. The career timeline is drawn from the real dates, and time in each job is worked out for you. |
+| [quotation](templates/quotation/index.html) | One-page A4 quotation. A tape measure shows how the price splits across the items; discount, 7% VAT, withholding tax, instalments and the total in Thai words are worked out for you. No editor yet: change the `QT` object in the file, then print to PDF. |
 
 ## Use a template
 
