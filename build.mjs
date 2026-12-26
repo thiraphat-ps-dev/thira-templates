@@ -1,14 +1,22 @@
-// Turns src/<name>.html into one self-contained file: templates/<name>/index.html
-import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
+// src/<name>.html    -> templates/<name>/index.html  (the page, self-contained)
+// editor/<name>.html -> templates/<name>/edit.html   (its editor, with the page inside)
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
 const root = new URL('.', import.meta.url);
-const font = readFileSync(new URL('fonts/thira-sans-variable.woff2', root)).toString('base64');
+const read = p => readFileSync(new URL(p, root), 'utf8');
+const font = 'data:font/woff2;base64,' + readFileSync(new URL('fonts/thira-sans-variable.woff2', root)).toString('base64');
+const embed = (html, name) => {
+  if (html.split('%THIRA_SANS%').length !== 2) throw new Error(name + ': expected the font placeholder once');
+  return html.replace('%THIRA_SANS%', () => font);
+};
+const json = v => JSON.stringify(v).replace(/</g, '\\u003c');
 for (const f of readdirSync(new URL('src/', root)).filter(f => f.endsWith('.html'))) {
-  const name = f.slice(0, -5);
-  const html = readFileSync(new URL('src/' + f, root), 'utf8');
-  if (!html.includes('%THIRA_SANS%')) throw new Error(f + ': font placeholder missing');
-  const dir = new URL(`templates/${name}/`, root);
+  const name = f.slice(0, -5), page = read('src/' + f), dir = new URL(`templates/${name}/`, root);
   mkdirSync(dir, { recursive: true });
-  const out = html.replace('%THIRA_SANS%', () => 'data:font/woff2;base64,' + font);
-  writeFileSync(new URL('index.html', dir), out);
-  console.log(name, Math.round(out.length / 1024) + ' KB');
+  const put = (file, out) => { writeFileSync(new URL(file, dir), out); console.log(`${name}/${file}`, Math.round(Buffer.byteLength(out) / 1024) + ' KB'); };
+  put('index.html', embed(page, f));
+  if (!existsSync(new URL('editor/' + f, root))) continue;
+  const data = page.match(/\/\*DATA\*\/([\s\S]*?)\/\*END\*\//);
+  if (!data) throw new Error(f + ': no DATA block');
+  const sample = new Function('return ' + data[1])();
+  put('edit.html', embed(read('editor/' + f), 'editor/' + f).replace('%TEMPLATE%', () => json(page)).replace('%DATA%', () => json(sample)));
 }

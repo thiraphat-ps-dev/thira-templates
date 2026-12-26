@@ -122,19 +122,45 @@ tbody td{font-weight:700;font-size:19px;font-variant-numeric:tabular-nums}
 @media(max-width:760px){.visit .in{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--door-dark);color:#fff;padding:22px max(5vw,20px);font-size:15px}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px}
+.hero header>a{overflow:hidden;text-overflow:ellipsis}
+.cups{grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}
+#links{display:contents}[hidden]{display:none!important}
+.seat img{display:block;width:100%;aspect-ratio:68/50;object-fit:cover;border:4px solid var(--ink)}
+.sheet-head,.when{display:none}
+@media(max-width:1000px){.cups{grid-template-columns:repeat(2,minmax(0,1fr))}.cups li:last-child:nth-child(odd){grid-column:1/-1}}
+/* แผ่นเมนู A4: ใช้ตอนพิมพ์หรือบันทึกเป็น PDF */
+@page{size:A4;margin:0}
+.sheet{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.sheet .hero,.sheet .bake,.sheet .seat,.sheet .visit,.sheet footer{display:none}
+.sheet .sheet-head{display:block;background:var(--door);color:#fff;text-align:center;padding:22px 24px 16px;border-bottom:4px solid var(--ink)}
+.sheet-head b{display:block;font-size:58px;line-height:1.4;color:var(--yolk);text-shadow:1px 1px var(--red),2px 2px var(--red),3px 3px var(--red)}
+.sheet .star h2{font-size:26px;padding:8px 24px;text-align:center}
+.sheet .cups{grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}.sheet .cups li:last-child{grid-column:auto}
+.sheet .cups li{padding:12px 8px 14px}.sheet .cups svg{max-width:200px}.sheet .cups h3{font-size:22px;margin-top:2px}.sheet .cups p{font-size:13px}
+.sheet body{min-height:296.5mm;display:flex;flex-direction:column}.sheet .board{padding:26px;flex:1}.sheet .board .in{width:100%}.sheet .board .in{padding:26px 34px}.sheet .board h2{font-size:32px}
+.sheet .menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px;margin-top:10px}
+.sheet .board table{font-size:15px;break-inside:avoid}.sheet tbody th,.sheet tbody td{padding:6px 0}.sheet tbody td{font-size:17px}.sheet caption{font-size:19px;padding:3px}
+.sheet .menu+p{margin-top:16px;font-size:14px}
+/* ภาพโพสต์ 4:5 */
+.poster>body>:not(.hero){display:none}
+.poster .hero{height:675px;border:0}.poster nav,.poster .state,.poster .go{display:none}
+.poster .when{display:block;font-weight:600;font-size:17px;margin-top:8px}.poster .hero header{justify-content:center}.poster .say{padding-top:4px;text-align:center}.poster .say h1{font-size:38px}
+.poster .scene{position:absolute;bottom:0;left:0;margin:0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
+<div class="sheet-head"><b data-shop="name"></b><p id="sheet-info"></p></div>
 <section class="hero" id="top">
   <header>
     <a href="#top" data-shop="name">เช้าพอดี</a>
     <nav aria-label="เมนูหลัก"><a href="#menu">เมนู</a><a href="#bake">ขนมอบ</a><a href="#visit">มาร้าน</a></nav>
   </header>
   <div class="say">
-    <h1>ประตูเปิดเมื่อไร กาแฟพร้อมเมื่อนั้น</h1>
-    <p>ร้านกาแฟในตึกแถวหน้าตลาด ชงทีละแก้ว <span class="keep">อบขนมเองวันละสามรอบ</span></p>
+    <h1 data-t="h1">ประตูเปิดเมื่อไร กาแฟพร้อมเมื่อนั้น</h1>
+    <p data-t="intro">ร้านกาแฟในตึกแถวหน้าตลาด ชงทีละแก้ว อบขนมเองวันละสามรอบ</p>
+    <p class="when" id="when"></p>
     <div class="state" role="status"><b id="now"></b><span id="next"></span></div>
     <div class="go"><a class="btn main" href="#menu">ดูเมนู</a><a class="btn" data-map target="_blank" rel="noopener">เปิดแผนที่</a></div>
   </div>
@@ -205,7 +231,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24p
     <path fill="var(--door-dark)" class="k" d="M704 474h8v216h-8zM1088 474h8v216h-8z"/>
     <!-- ป้ายกับกันสาด -->
     <path fill="var(--door-dark)" d="M692 378h424v70H692z"/><path fill="var(--door)" class="k" d="M692 374h416v68H692z"/><path fill="none" stroke="var(--yolk)" stroke-width="3" d="M700 382h400v52H700z"/>
-    <g text-anchor="middle" font-size="47" font-weight="700"><g fill="var(--red)"><text class="sg" x="903" y="428"></text><text class="sg" x="902" y="427"></text><text class="sg" x="901" y="426"></text></g><text class="sg" x="900" y="425" fill="var(--yolk)" id="sign">เช้าพอดี</text></g>
+    <g text-anchor="middle" font-size="47" font-weight="700" id="sign-box"><g fill="var(--red)"><text class="sg" x="903" y="428"></text><text class="sg" x="902" y="427"></text><text class="sg" x="901" y="426"></text></g><text class="sg" x="900" y="425" fill="var(--yolk)" id="sign">เช้าพอดี</text></g>
     <g id="awn"></g>
     <!-- ฟุตบาท -->
     <path fill="url(#pave)" d="M-1400 690h4200v52h-4200z"/><path fill="#8f8986" d="M-1400 738h4200v22h-4200z"/><path fill="#fff" d="M-1400 734h4200v7h-4200z"/><path fill="var(--red)" d="M0 734h60v7H0zM120 734h60v7h-60zM240 734h60v7h-60zM360 734h60v7h-60zM480 734h60v7h-60zM600 734h60v7h-60zM1200 734h60v7h-60zM1320 734h60v7h-60z"/>
@@ -222,23 +248,24 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24p
 </section>
 
 <section class="star" id="menu">
-  <h2><span>สี่แก้วที่คนสั่งบ่อย</span></h2>
+  <h2><span data-t="stars">สี่แก้วที่คนสั่งบ่อย</span></h2>
   <ul class="cups" id="cups"></ul>
 </section>
 
-<section class="band board"><div class="in">
-  <h2>เมนูทั้งหมด</h2>
+<section class="band board" id="board"><div class="in">
+  <h2 data-t="menu">เมนูทั้งหมด</h2>
   <div class="menu" id="list"></div>
-  <p>ราคาเป็นบาท เปลี่ยนเป็นนมโอ๊ตเพิ่ม 15 บาท นำแก้วมาเองลด 5 บาท</p>
+  <p data-t="menuNote">ราคาเป็นบาท เปลี่ยนเป็นนมโอ๊ตเพิ่ม 15 บาท นำแก้วมาเองลด 5 บาท</p>
 </div></section>
 
 <section class="band bake" id="bake"><div class="in">
-  <h2>ขนมออกจากเตาวันละสามรอบ</h2>
+  <h2 data-t="bakes">ขนมออกจากเตาวันละสามรอบ</h2>
   <ul class="trays" id="trays"></ul>
 </div></section>
 
-<section class="band seat"><div class="in">
-  <svg viewBox="0 0 680 500" role="img" aria-label="ที่นั่งริมหน้าต่างในร้าน มีเก้าอี้สามตัวและแมวนอนบนเคาน์เตอร์">
+<section class="band seat" id="room-band"><div class="in">
+  <img id="photo" alt="ภาพบรรยากาศในร้าน" hidden>
+  <svg id="room-art" viewBox="0 0 680 500" role="img" aria-label="ที่นั่งริมหน้าต่างในร้าน มีเก้าอี้สามตัวและแมวนอนบนเคาน์เตอร์">
     <path fill="var(--wall-light)" d="M0 0h680v500H0z"/><path fill="var(--wall)" d="M0 330h680v170H0z"/><path fill="var(--wall-dark)" d="M0 452h680v48H0z"/>
     <path fill="var(--door)" class="k" d="M44 34h592v262H44z"/><path fill="var(--sky)" class="k" d="M58 48h564v234H58z"/><path fill="#fff" opacity=".8" class="k" d="M110 120c0-20 28-26 38-10 10-24 50-20 54 6 18-2 30 8 26 20H112z"/>
     <path fill="#ffe08a" class="k" d="M330 110h190v172H330z"/><path fill="#efbf45" d="M494 110h26v172h-26z"/><path fill="#fff0c2" class="k" d="M322 100h206v12H322z"/><path fill="#7fb2b8" class="k" d="M356 134h40v54h-40zM426 134h40v54h-40z"/><path fill="var(--door-light)" d="M346 216h140v66H346z"/><path fill="#fff" class="k" d="M338 206h156v14H338z"/><path fill="#fffdf6" class="k" d="M520 160h102v122H520z"/><path fill="#c22c22" class="k" d="M512 150h110v14H512z"/>
@@ -254,28 +281,47 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24p
     <path fill="#fff" class="k" d="M428 352h44v30h-44z"/><path fill="#35514f" d="M438 362h4v9h-4zM446 362h4v9h-4zM458 362h4v9h-4z"/><path stroke="#fff" stroke-width="4" fill="none" d="M406 304q34 18 32 58"/>
     <g id="stools"></g>
   </svg>
-  <div><h2>นั่งนานได้ <span class="keep">ริมหน้าต่างมีปลั๊ก</span></h2>
-    <dl><div><dt>ที่นั่ง</dt><dd>ชั้นล่าง 14 ที่ ชั้นบน 18 ที่ <span class="keep">โต๊ะใหญ่นั่งได้หกคน</span></dd></div>
-    <div><dt>ทำงาน</dt><dd>ไวไฟฟรี ปลั๊กที่เคาน์เตอร์หน้าต่างและทุกโต๊ะชั้นบน</dd></div>
-    <div><dt>จอดรถ</dt><dd>มอเตอร์ไซค์จอดหน้าร้าน รถยนต์จอดลานตลาด <span class="keep">เดิน 3 นาที</span></dd></div>
-    <div><dt>สัตว์เลี้ยง</dt><dd>เข้าได้ที่ชั้นล่าง ใส่สายจูงด้วย แมวส้มเป็นเจ้าที่</dd></div></dl></div>
+  <div><h2 data-t="seats">นั่งนานได้ ริมหน้าต่างมีปลั๊ก</h2>
+    <dl id="seats"></dl></div>
 </div></section>
 
 <section class="band visit" id="visit"><div class="in">
-  <div><h2>แวะมาที่ร้าน</h2>
+  <div><h2 data-t="visit">แวะมาที่ร้าน</h2>
     <address data-shop="address"></address>
-    <p>โทร <a class="num" data-tel></a></p>
-    <div class="go"><a class="btn main" data-map target="_blank" rel="noopener">เปิดแผนที่</a><a class="btn" data-tel-btn>โทรหาร้าน</a></div></div>
+    <p id="tel-row">โทร <a class="num" data-tel></a></p>
+    <div class="go"><a class="btn main" data-map target="_blank" rel="noopener">เปิดแผนที่</a><a class="btn" data-tel-btn>โทรหาร้าน</a><span id="links"></span></div></div>
   <ul class="hours" id="hours" aria-label="เวลาเปิดปิด"></ul>
 </div></section>
-<footer><div class="in"><span id="date"></span><span>ชื่อร้าน ราคา และที่อยู่ในหน้านี้เป็นตัวอย่าง</span></div></footer>
+<footer><div class="in"><span id="date"></span><span data-t="foot">ชื่อร้าน ราคา และที่อยู่ในหน้านี้เป็นตัวอย่าง</span></div></footer>
 
 <script>
 /* ข้อมูลร้าน: แก้ตรงนี้ ป้ายหน้าร้าน ประตู เมนู และตารางเวลาเปลี่ยนตาม */
-const SHOP = {
+let SHOP = /*DATA*/{
   name: 'เช้าพอดี',
   address: '27 ถนนตลาดเก่า ตำบลในเมือง อำเภอเมือง',
   phone: '02-555-0127',
+  mapUrl: '',   // ลิงก์แผนที่ของร้าน ถ้าเว้นว่างจะค้นหาจากชื่อกับที่อยู่
+  links: [],    // เช่น { label: 'LINE', url: 'https://...' }
+  photo: '',    // รูปในร้าน แทนภาพวาดส่วนที่นั่ง
+  colors: null, // เช่น { wall:'#f3a29b', door:'#0f4a40', yolk:'#ffc72e', red:'#d8352a', sky:'#a9dcea' }
+  show: { stars: true, bakes: true, seats: true },
+  text: {
+    h1: 'ประตูเปิดเมื่อไร กาแฟพร้อมเมื่อนั้น',
+    intro: 'ร้านกาแฟในตึกแถวหน้าตลาด ชงทีละแก้ว อบขนมเองวันละสามรอบ',
+    stars: 'สี่แก้วที่คนสั่งบ่อย',
+    menu: 'เมนูทั้งหมด',
+    menuNote: 'ราคาเป็นบาท เปลี่ยนเป็นนมโอ๊ตเพิ่ม 15 บาท นำแก้วมาเองลด 5 บาท',
+    bakes: 'ขนมออกจากเตาวันละสามรอบ',
+    seats: 'นั่งนานได้ ริมหน้าต่างมีปลั๊ก',
+    visit: 'แวะมาที่ร้าน',
+    foot: 'ชื่อร้าน ราคา และที่อยู่ในหน้านี้เป็นตัวอย่าง',
+  },
+  seats: [
+    ['ที่นั่ง', 'ชั้นล่าง 14 ที่ ชั้นบน 18 ที่ โต๊ะใหญ่นั่งได้หกคน'],
+    ['ทำงาน', 'ไวไฟฟรี ปลั๊กที่เคาน์เตอร์หน้าต่างและทุกโต๊ะชั้นบน'],
+    ['จอดรถ', 'มอเตอร์ไซค์จอดหน้าร้าน รถยนต์จอดลานตลาด เดิน 3 นาที'],
+    ['สัตว์เลี้ยง', 'เข้าได้ที่ชั้นล่าง ใส่สายจูงด้วย แมวส้มเป็นเจ้าที่'],
+  ],
   // เริ่มจากวันอาทิตย์ ใส่ null ในวันที่หยุด
   hours: [['07:00','18:00'], null, ['06:30','17:00'], ['06:30','17:00'], ['06:30','17:00'], ['06:30','17:00'], ['07:00','18:00']],
   // ชั้นในแก้ว ไล่จากก้นแก้วขึ้นบน: [ชื่อ, สี, สัดส่วน]
@@ -294,19 +340,20 @@ const SHOP = {
     { at:'10:00', name:'บันเนยสด', note:'เนื้อนุ่ม หน้าเงา ชิ้นละ 40 บาท', art:'bun' },
     { at:'13:30', name:'เค้กกล้วยหอม', note:'ใช้กล้วยสุกงอม ชิ้นละ 55 บาท', art:'cake' },
   ],
-};
+}/*END*/;
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-/* กันคำพวกนี้ขาดกลางบรรทัด */
-const keep = s => esc(s).replace(/ชิ้นละ \S+ บาท|เอสเปรสโซ/g, '<span class="keep">$&</span>');
+/* ตัดบรรทัดที่ช่องไฟก่อน และไม่ให้ตัวเลขหลุดจากหน่วย */
+const phrase = s => String(s).replace(/ (\d[\d:.,]*) /g, '\u00a0$1\u00a0').split(' ').map(w => `<span class="bit">${esc(w).replace(/เอสเปรสโซ/g, '<span class="keep">$&</span>')}</span>`).join(' ');
+const web = u => /^https?:\/\//i.test(u || '') ? u : '';
 const DAYS = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
 const min = t => { const [h, m] = t.split(':'); return h * 60 + +m; };
 const span = m => (m >= 60 ? Math.floor(m / 60) + ' ชั่วโมง ' : '') + (m % 60 ? m % 60 + ' นาที' : '');
 
 /* เวลาไทยเสมอ ไม่ว่าคนดูอยู่ที่ไหน; ลองเวลาอื่นได้ด้วย ?at=2026-12-26T20:00 */
 const at = new URLSearchParams(location.search).get('at');
-const fake = at ? Date.parse(at + ':00+07:00') : NaN;
+let fake = at ? Date.parse(at + ':00+07:00') : NaN;
 const clock = () => { const d = new Date((isNaN(fake) ? Date.now() : fake) + 252e5); return { day: d.getUTCDay(), m: d.getUTCHours() * 60 + d.getUTCMinutes(), d }; };
 function status() {
   const { day, m } = clock(), today = SHOP.hours[day];
@@ -331,10 +378,10 @@ function paint() {
   $('sun').setAttribute('transform', `translate(0 ${Math.round(Math.min(1, Math.abs(m - 720) / 390) * 90)})`);
   hero.classList.toggle('night', m >= 1110 || m < 345);
   $('pull').setAttribute('aria-label', up ? 'ดึงประตูม้วนลง' : 'ดันประตูม้วนขึ้น');
-  $('hours').innerHTML = [1,2,3,4,5,6,0].map(i => `<li${i === day ? ' class="today" aria-current="date"' : ''}><span>${DAYS[i]}</span><span class="num">${SHOP.hours[i] ? SHOP.hours[i].map(esc).join(' ถึง ') + ' น.' : 'หยุด'}</span></li>`).join('');
-  $('trays').innerHTML = SHOP.bakes.map(b => {
+  $('hours').innerHTML = [1,2,3,4,5,6,0].map(i => `<li${i === day ? ' class="today" aria-current="date"' : ''} data-go="hours.${i}"><span>${DAYS[i]}</span><span class="num">${SHOP.hours[i] ? SHOP.hours[i].map(esc).join(' ถึง ') + ' น.' : 'หยุด'}</span></li>`).join('');
+  $('trays').innerHTML = SHOP.bakes.map((b, i) => {
     const left = min(b.at) - m, wait = s.open && left > 0;
-    return `<li class="${wait ? 'wait' : ''}">${tray(b.art)}<div><span class="num">${esc(b.at)} น.</span><h3>${esc(b.name)}</h3><p>${keep(b.note)}</p>${s.open ? `<strong>${wait ? 'อีก ' + span(left) + 'ออกจากเตา' : 'ออกจากเตาแล้ววันนี้'}</strong>` : ''}</div></li>`;
+    return `<li class="${wait ? 'wait' : ''}">${tray(b.art)}<div><span class="num" data-go="bakes.${i}.at">${esc(b.at)} น.</span><h3 data-p="bakes.${i}.name">${esc(b.name)}</h3><p data-p="bakes.${i}.note">${phrase(b.note)}</p>${s.open ? `<strong>${wait ? 'อีก ' + span(left) + 'ออกจากเตา' : 'ออกจากเตาแล้ววันนี้'}</strong>` : ''}</div></li>`;
   }).join('');
   $('date').textContent = 'วัน' + new Intl.DateTimeFormat('th-TH-u-ca-buddhist', { day:'numeric', month:'long', timeZone:'UTC' }).format(d).replace(/^/, DAYS[day] + 'ที่ ') + ' ' + (d.getUTCFullYear() + 543);
 }
@@ -344,9 +391,9 @@ const burst = (x, y, a, b) => 'M' + Array.from({ length: 32 }, (_, i) => { const
 function glass(g, i) {
   let y = 0; const top = 74, h = 196, stops = [], tags = [];
   for (const [label, color, part] of g.layers) {
-    stops.push([y ? y + 5 : 0, color], [y + part < 100 ? y + part - 5 : 100, color]);
+    stops.push([y ? y + Math.min(5, part / 2) : 0, color], [y + part < 100 ? y + part - Math.min(5, part / 2) : 100, color]);
     const ty = top + h - (y + part / 2) / 100 * h;
-    tags.push(`<path stroke="var(--ink)" stroke-width="2" d="M${166 + (270 - ty) * .07} ${ty}H198"/><circle cx="${166 + (270 - ty) * .07}" cy="${ty}" r="4.500" fill="#fff" stroke="var(--ink)" stroke-width="2"/><text x="204" y="${ty + 6}" font-size="18" font-weight="600" fill="var(--ink)">${esc(label)}</text>`);
+    tags.push(`<path stroke="var(--ink)" stroke-width="2" d="M${166 + (270 - ty) * .07} ${ty}H198"/><circle cx="${166 + (270 - ty) * .07}" cy="${ty}" r="4.500" fill="#fff" stroke="var(--ink)" stroke-width="2"/><text x="204" y="${ty + 6}" font-size="18" font-weight="600" fill="var(--ink)" data-fit="94" data-go="stars.${i}.layers">${esc(label)}</text>`);
     y += part;
   }
   const ice = [[74,82,-12],[116,78,14],[88,120,20],[128,122,-8]].map(([x, yy, r]) => `<g transform="rotate(${r} ${x + 17} ${yy + 17})"><rect x="${x}" y="${yy}" width="34" height="34" rx="7" fill="#fff" opacity=".3"/><path d="M${x + 6} ${yy + 24}V${yy + 7}h15" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75"/></g>`).join('');
@@ -357,7 +404,7 @@ function glass(g, i) {
   <ellipse cx="122" cy="74" rx="68" ry="6" fill="#fff" opacity=".35"/>
   <path stroke="var(--ink)" stroke-width="15" stroke-linecap="round" d="m140 72 18-60"/><path stroke="var(--red)" stroke-width="9" stroke-linecap="round" d="m140 72 18-60"/>
   <path d="M66 62l15 186" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/><path d="M42 46h160" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/>
-  <g fill="#fff" opacity=".8"><circle cx="100" cy="196" r="3"/><circle cx="92" cy="226" r="4"/><circle cx="150" cy="214" r="3"/><circle cx="118" cy="244" r="3"/><circle cx="142" cy="176" r="2.500"/></g>${tags.join('')}<path class="k" fill="var(--red)" d="${burst(248, 28, 46, 37)}"/><text x="248" y="38" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">${esc(g.price)}.-</text></svg>`;
+  <g fill="#fff" opacity=".8"><circle cx="100" cy="196" r="3"/><circle cx="92" cy="226" r="4"/><circle cx="150" cy="214" r="3"/><circle cx="118" cy="244" r="3"/><circle cx="142" cy="176" r="2.500"/></g>${tags.join('')}<path class="k" fill="var(--red)" d="${burst(248, 28, 46, 37)}"/><text x="248" y="38" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" data-fit="66" data-go="stars.${i}.price">${esc(g.price)}.-</text></svg>`;
 }
 
 /* ถาดเคลือบ มองจากด้านบน */
@@ -368,20 +415,76 @@ const FOOD = {
 };
 const tray = k => `<svg viewBox="0 0 380 270" aria-hidden="true"><rect x="12" y="20" width="360" height="244" rx="30" fill="#b98500" opacity=".45"/><rect x="6" y="8" width="360" height="244" rx="30" fill="#2563a8" class="k"/><rect x="13" y="15" width="346" height="230" rx="25" fill="#fff"/><rect x="30" y="32" width="312" height="196" rx="16" fill="#e4ecec"/><path fill="#fff" d="M46 38h280q10 0 10 10v170q0 4-4 4H46q-10 0-10-10V48q0-10 10-10"/><g class="food">${[0,1,2,3,4,5].map(i => `<g transform="translate(${88 + i % 3 * 98} ${85 + (i > 2) * 92}) rotate(${[-5,4,-2,6,-4,3][i]})"><ellipse cx="5" cy="9" rx="44" ry="40" fill="#0c2f29" opacity=".14"/>${FOOD[k] || FOOD.bun}</g>`).join('')}</g></svg>`;
 
-$('cups').innerHTML = SHOP.stars.map((g, i) => `<li>${glass(g, i)}<h3>${esc(g.name)}</h3><p>${g.note.split(' ').map(w => `<span class="bit">${keep(w)}</span>`).join(' ')}</p></li>`).join('');
-$('list').innerHTML = SHOP.menu.map(t => `<table><caption>${esc(t.title)}</caption><thead><tr><th scope="col">รายการ</th>${t.cols.map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.items.map(([n, ...p]) => `<tr><th scope="row">${esc(n)}</th>${p.map(x => x == null ? '<td class="none" aria-label="ไม่มี">–</td>' : `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`).join('');
 $('awn').innerHTML = Array.from({ length: 14 }, (_, i) => { const a = 700 + i * 400 / 14, w = 400 / 14, b = 684 + i * 432 / 14, v = 432 / 14; return `<path class="k" fill="${i % 2 ? '#fff' : 'var(--yolk)'}" d="M${a} 448h${w}L${b + v} 484v8a${v / 2} 10 0 0 1-${v} 0v-8z"/><path fill="#0c2f29" opacity=".13" d="M${b} 484h${v}v8a${v / 2} 10 0 0 1-${v} 0z"/>`; }).join('');
 $('rays').innerHTML = Array.from({ length: 24 }, (_, i) => { const p = d => { const t = (i * 15 + d) * Math.PI / 180; return (900 + 2800 * Math.cos(t)).toFixed() + ' ' + (330 + 2800 * Math.sin(t)).toFixed(); }; return `<path d="M900 330L${p(0)} ${p(7.5)}z"/>`; }).join('');
 $('screen').innerHTML = Array.from({ length: 8 }, (_, i) => `<pattern id="sc${i}" width="24" height="24" patternUnits="userSpaceOnUse" x="${i % 2 * 12}" y="${440 + i * 20}"><circle cx="12" cy="10" r="${1.5 + i * 1.05}" fill="#fff"/></pattern><path fill="url(#sc${i})" opacity=".8" d="M-1400 ${440 + i * 20}h4200v20h-4200z"/>`).join('');
 $('stools').innerHTML = [130, 340, 560].map(x => `<path stroke="#35514f" stroke-width="7" stroke-linecap="round" d="M${x - 22} 398 ${x - 36} 484M${x + 22} 398 ${x + 36} 484M${x - 30} 450h60"/><rect x="${x - 46}" y="382" width="92" height="20" rx="10" fill="var(--yolk)" class="k"/><rect x="${x - 46}" y="392" width="92" height="10" rx="5" fill="#d99a00"/>`).join('');
-document.querySelectorAll('[data-shop]').forEach(e => e.textContent = SHOP[e.dataset.shop]);
-document.querySelectorAll('.sg').forEach(e => e.textContent = SHOP.name); document.title = SHOP.name + ' ร้านกาแฟ';
-document.querySelectorAll('[data-map]').forEach(e => e.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(SHOP.name + ' ' + SHOP.address));
-document.querySelectorAll('[data-tel],[data-tel-btn]').forEach(e => { e.href = 'tel:' + SHOP.phone.replace(/\D/g, ''); if ('tel' in e.dataset) e.textContent = SHOP.phone; });
+
+const mix = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
+const root = document.documentElement;
+function colors(c) {
+  const v = !c ? {} : { wall: c.wall, 'wall-dark': mix(c.wall, '#401018', .22), 'wall-light': mix(c.wall, '#ffffff', .42), door: c.door, 'door-dark': mix(c.door, '#000000', .3), 'door-light': mix(c.door, '#ffffff', .18), yolk: c.yolk, red: c.red, 'red-dark': mix(c.red, '#000000', .33), sky: c.sky, 'sky-low': mix(c.sky, '#ffffff', .55) };
+  for (const k of ['wall','wall-dark','wall-light','door','door-dark','door-light','yolk','red','red-dark']) v[k] ? root.style.setProperty('--' + k, v[k]) : root.style.removeProperty('--' + k);
+  /* ฟ้าอยู่ที่ root เพื่อให้กลางคืนในหน้าร้านทับได้ */
+  for (const k of ['sky', 'sky-low']) v[k] ? root.style.setProperty('--' + k, v[k]) : root.style.removeProperty('--' + k);
+}
+function hoursText() {
+  const out = [];
+  for (const i of [1,2,3,4,5,6,0]) {
+    const h = SHOP.hours[i], key = h && h.join(' ถึง ') + ' น.', last = out[out.length - 1];
+    if (last && last.key === key && last.to === (i + 6) % 7) last.to = i; else out.push({ key, from: i, to: i });
+  }
+  return out.filter(g => g.key).map(g => (g.from === 1 && g.to === 0 ? 'ทุกวัน' : g.from === g.to ? DAYS[g.from] : DAYS[g.from] + ' ถึง ' + DAYS[g.to]) + ' ' + g.key);
+}
+function draw() {
+  colors(SHOP.colors);
+  document.querySelectorAll('[data-t]').forEach(e => { const k = e.dataset.t; e.dataset.p = 'text.' + k; e.innerHTML = phrase(SHOP.text[k]); });
+  document.querySelectorAll('[data-shop]').forEach(e => { e.textContent = SHOP[e.dataset.shop]; e.dataset.p = e.dataset.shop; });
+  document.querySelectorAll('.sg').forEach(e => e.textContent = SHOP.name);
+  document.title = SHOP.name + (SHOP.name.includes('กาแฟ') ? '' : ' ร้านกาแฟ');
+  $('cups').style.setProperty('--n', SHOP.stars.length);
+  $('cups').innerHTML = SHOP.stars.map((g, i) => `<li>${glass(g, i)}<h3 data-p="stars.${i}.name">${esc(g.name)}</h3><p data-p="stars.${i}.note">${phrase(g.note)}</p></li>`).join('');
+  $('list').innerHTML = SHOP.menu.map((t, i) => {
+    const cols = [0, 1].filter(c => t.items.some(x => x[c + 1] != null));
+    return `<table><caption data-p="menu.${i}.title">${esc(t.title)}</caption><thead><tr><th scope="col">รายการ</th>${cols.map(c => `<th scope="col" data-go="menu.${i}.cols.${c}">${esc(t.cols[c])}</th>`).join('')}</tr></thead><tbody>${t.items.map((x, k) => `<tr><th scope="row" data-p="menu.${i}.items.${k}.0">${esc(x[0])}</th>${cols.map(c => x[c + 1] == null ? `<td class="none" aria-label="ไม่มี" data-go="menu.${i}.items.${k}.${c + 1}">–</td>` : `<td data-go="menu.${i}.items.${k}.${c + 1}">${esc(x[c + 1])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  }).join('');
+  $('seats').innerHTML = SHOP.seats.map(([a, b], i) => `<div><dt data-p="seats.${i}.0">${esc(a)}</dt><dd data-p="seats.${i}.1">${phrase(b)}</dd></div>`).join('');
+  $('menu').hidden = !SHOP.show.stars || !SHOP.stars.length;
+  $('bake').hidden = !SHOP.show.bakes || !SHOP.bakes.length;
+  $('room-band').hidden = !SHOP.show.seats;
+  document.querySelector('nav a[href="#bake"]').hidden = $('bake').hidden;
+  document.querySelectorAll('a[href="#menu"],a[href="#board"]').forEach(a => a.setAttribute('href', $('menu').hidden ? '#board' : '#menu'));
+  const photo = /^data:image\//.test(SHOP.photo) ? SHOP.photo : '';
+  $('photo').hidden = !photo; if (photo) $('photo').src = photo; else $('photo').removeAttribute('src');
+  $('room-art').style.display = photo ? 'none' : '';
+  const map = web(SHOP.mapUrl) || (SHOP.address && 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(SHOP.name + ' ' + SHOP.address));
+  document.querySelectorAll('[data-map]').forEach(e => { e.hidden = !map; e.href = map; });
+  $('tel-row').hidden = !SHOP.phone;
+  document.querySelectorAll('[data-tel],[data-tel-btn]').forEach(e => { e.hidden = !SHOP.phone; e.href = 'tel:' + SHOP.phone.replace(/[^\d+]/g, ''); if ('tel' in e.dataset) { e.textContent = SHOP.phone; e.dataset.go = 'phone'; } });
+  $('links').innerHTML = SHOP.links.filter(l => l.label && web(l.url)).map(l => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('');
+  $('when').innerHTML = hoursText().map(esc).join('<br>');
+  $('sheet-info').textContent = [SHOP.address, SHOP.phone && 'โทร ' + SHOP.phone].filter(Boolean).join('  ');
+  paint(); fit();
+}
+/* ข้อความยาวย่อลงเอง ไม่ล้นป้าย */
+function fit() {
+  const sign = $('sign-box'), lit = document.querySelector('.lamps use');
+  sign.setAttribute('font-size', 47);
+  const w = $('sign').getComputedTextLength(), size = w > 372 ? 47 * 372 / w : 47;
+  sign.setAttribute('font-size', size); lit.setAttribute('font-size', size);
+  document.querySelectorAll('[data-fit]').forEach(t => { t.style.fontSize = ''; const n = t.getComputedTextLength(), max = +t.dataset.fit; if (n > max) t.style.fontSize = parseFloat(t.getAttribute('font-size')) * max / n + 'px'; });
+  const h = document.querySelector('h1'), say = document.querySelector('.say'); h.style.fontSize = '';
+  if (innerWidth >= 1180) for (let px = parseFloat(getComputedStyle(h).fontSize); px > 30 && say.offsetTop + say.offsetHeight > hero.clientHeight * .6; px -= 3) h.style.fontSize = px + 'px';
+}
 const pull = () => { pulled = !hero.classList.contains('open'); paint(); };
 $('pull').addEventListener('click', pull);
 $('pull').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pull(); } });
-paint(); setInterval(paint, 30000);
+draw(); setInterval(() => { if (!document.activeElement?.isContentEditable) paint(); }, 30000);
+addEventListener('resize', fit); document.fonts && document.fonts.ready.then(fit);
+addEventListener('beforeprint', () => { root.classList.add('sheet'); fit(); });
+addEventListener('afterprint', () => { root.classList.remove('sheet'); fit(); });
+/* ช่องให้ตัวแก้ไขสั่งหน้านี้ */
+window.THIRA = { set(d) { SHOP = d; draw(); }, at(t) { fake = t ? Date.parse(t + ':00+07:00') : NaN; pulled = null; paint(); }, raw: p => p.split('.').reduce((o, k) => o[k], SHOP) };
 }
 </script>
 </body>
