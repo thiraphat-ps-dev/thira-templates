@@ -1,5 +1,7 @@
 # thira-templates
 
+**Live: https://thiraphat-ps-dev.github.io/thira-templates/**
+
 Thai-first templates that look finished before you touch them. Each one is a single HTML file with no dependencies and no network requests: open it, edit it, host it anywhere.
 
 Start at `index.html`: type a name and every template shows it, live. The editors pick the name up too.
