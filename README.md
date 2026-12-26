@@ -5,6 +5,7 @@ Thai-first templates that look finished before you touch them. Each one is a sin
 | Template | What it is |
 |---|---|
 | [coffee-shop](templates/coffee-shop/index.html) | One-page site for a café. The shop's roller shutter opens and closes with the real opening hours. |
+| [resume](templates/resume/index.html) | One-page A4 resume. The career timeline is drawn from the real dates, and time in each job is worked out for you. No editor yet: change the `CV` object in the file, then print to PDF. |
 
 ## Use a template
 
