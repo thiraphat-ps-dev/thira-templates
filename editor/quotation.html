@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แก้ใบเสนอราคา</title>
+<style>
+@font-face{font-family:"Thira Sans";src:url(%THIRA_SANS%) format("woff2");font-weight:100 700;font-display:swap}
+%CORE_CSS%.mon{display:grid;grid-template-columns:1fr 92px;gap:6px}.to{display:grid;gap:10px}.three{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:8px}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.line{font-size:15px;text-align:right;font-weight:600;margin:0}fieldset{border:0;margin:0;padding:0;display:grid;gap:3px;font-size:14px;font-weight:500}legend{padding:0;margin-bottom:3px}#pages{font-weight:600;font-size:15px;padding:0 6px}#pages.over{color:var(--bad)}@media(max-width:860px){#pages{display:none}}
+#warn{white-space:pre-line}
+</style>
+</head>
+<body>
+<header>
+  <h1>แก้ใบเสนอราคา</h1>
+  <button id="undo" aria-label="ย้อนกลับ" title="ย้อนกลับ (Ctrl+Z)">ย้อน</button>
+  <button id="redo" aria-label="ทำซ้ำ" title="ทำซ้ำ (Ctrl+Y)">ทำซ้ำ</button>
+  <div class="seg" id="size" role="group" aria-label="ขนาดจอ"><button data-v="desk" aria-pressed="true">จอคอม</button><button data-v="phone" aria-pressed="false">มือถือ</button></div>
+  <span id="pages" role="status"></span>
+  <button class="main" id="get">ดาวน์โหลด</button>
+</header>
+<form id="panel" autocomplete="off" aria-label="ข้อมูลใบเสนอราคา"></form>
+<main id="stage"><iframe id="view" title="ตัวอย่างใบเสนอราคา"></iframe><p id="tip"><span>คลิกข้อความหรือตัวเลขบนใบเสนอราคาเพื่อแก้ได้เลย ยอดเงินคิดให้เอง</span><button>เข้าใจแล้ว</button></p></main>
+<div id="tabs" class="seg" role="group" aria-label="มุมมอง"><button data-v="edit" aria-pressed="true">แก้ไข</button><button data-v="see" aria-pressed="false">ดูตัวอย่าง</button></div>
+<dialog id="dl" aria-labelledby="dlh">
+  <h2 id="dlh">ดาวน์โหลด</h2><div id="warn"></div>
+  <div class="outs">
+    <button data-out="pdf">PDF<small>ใช้ส่งลูกค้า หน้าต่างพิมพ์จะเปิดขึ้น เลือก "บันทึกเป็น PDF"</small></button>
+    <button data-out="png">ภาพ (PNG)<small>สำหรับส่งลูกค้าในแชต</small></button>
+    <button data-out="html">ไฟล์งาน (HTML)<small>เก็บไว้เปิดกลับมาแก้ต่อที่นี่ได้</small></button>
+  </div>
+  <p id="say" role="status"></p><button id="close">ปิด</button>
+</dialog>
+<input type="file" id="pic" accept="image/*" hidden><input type="file" id="work" accept=".html,text/html" hidden>
+<script type="application/json" id="tpl">%TEMPLATE%</script>
+<script type="application/json" id="def">%DATA%</script>
+<script>
+{
+%CORE_JS%
+
+const BASE = { main:'#ffcb1f', pop:'#d8371c' };
+const PALS = [['เหลืองสายวัด', null], ['ส้ม', { main:'#ffa95c', pop:'#23408e' }], ['เขียวมิ้นต์', { main:'#8fd3c1', pop:'#1c4fb5' }], ['ฟ้า', { main:'#9ccdf0', pop:'#b3261e' }], ['ชมพู', { main:'#f7b3c2', pop:'#15605a' }], ['เทา', { main:'#d3d8d6', pop:'#1a201f' }]];
+const HEAD = { pay:'หัวข้อแบ่งจ่าย', bank:'หัวข้อบัญชี', terms:'หัวข้อเงื่อนไข' };
+const today = () => new Date(Date.now() + 252e5).toISOString().slice(0, 10);
+const isDay = v => /^(19|20|21)\d\d-\d\d-\d\d$/.test(v) && !isNaN(Date.parse(v)) && new Date(v).toISOString().slice(0, 10) === v;
+/* ปีที่พิมพ์เป็น พ.ศ. แปลงเป็น ค.ศ. */
+const asDay = v => { const d = String(v).replace(/^(2[4-7]\d\d)(?=-)/, y => y > 2400 ? y - 543 : y); return isDay(d) ? d : ''; };
+const amount = (v, d = 0, max = 1e9) => Math.min(max, Math.max(0, num(v) ?? d));
+function clean(x) {
+  const d = SAMPLE; x = x && typeof x === 'object' ? x : {};
+  const texts = k => Object.fromEntries(Object.keys(d[k]).map(f => [f, str(x[k]?.[f], x[k] ? '' : d[k][f])]));
+  return {
+    title: str(x.title, d.title), no: str(x.no), date: asDay(x.date) || today(), days: Math.round(amount(x.days, 0, 3650)), era: x.era === 'ce' ? 'ce' : 'be',
+    colors: pickColors(x.colors, BASE), logo: photoOk(x.logo), showTape: x.showTape !== false,
+    seller: texts('seller'), buyer: texts('buyer'), job: str(x.job),
+    items: list(x.items, d.items, i => ({ name: str(i?.name), short: str(i?.short), note: str(i?.note), qty: amount(i?.qty, 1), unit: str(i?.unit), price: amount(i?.price) })),
+    discount: amount(x.discount), vat: x.vat !== false, wht: amount(x.wht, 0, 100),
+    pay: list(x.pay, d.pay, p => [str(p?.[0]), amount(p?.[1], 0, 100)]), bank: [0, 1].map(i => str((Array.isArray(x.bank) ? x.bank : d.bank)[i])), terms: list(x.terms, d.terms, t => str(t)),
+    headings: Object.fromEntries(Object.keys(HEAD).map(k => [k, str(x.headings?.[k], d.headings[k])])), sign: [0, 1].map(i => str(x.sign?.[i], d.sign[i])), note: str(x.note),
+  };
+}
+const fresh = () => { const d = clean(SAMPLE); d.note = ''; d.date = today(); d.no = `QT-${+d.date.slice(0, 4) + 543}-001`; return d; };
+/* QT-2569-014 -> QT-2569-015 */
+const after = no => /\d+$/.test(no) ? no.replace(/\d+$/, n => String(+n + 1).padStart(n.length, '0')) : no + '-2';
+
+const flag = (k, t) => `<label class="check"><input type="checkbox" data-flag="${k}" data-p="${k}" ${S[k] ? 'checked' : ''}>${t}</label>`;
+const n = (p, label, o = {}) => inp(p, label, { t: 'number', ...o });
+const who = (k, a) => inp(k + '.name', a) + area(k + '.address', 'ที่อยู่') + inp(k + '.tax', 'เลขผู้เสียภาษี 13 หลัก (ไม่ใส่ก็ได้)');
+const SECS = {
+  doc: ['เอกสารและลูกค้า', () => btn('new', 'ทำใบใหม่ให้ลูกค้าคนต่อไป') + '<p class="hint">เลขที่บวกหนึ่ง ใช้วันที่วันนี้ เก็บข้อมูลร้านกับเงื่อนไขไว้</p>' + `<div class="two">${inp('no', 'เลขที่')}${inp('date', 'วันที่', { t: 'date' })}</div>` + n('days', 'ใช้ได้กี่วัน (0 = ไม่แสดง)') + who('buyer', 'ชื่อลูกค้า') + inp('buyer.attn', 'ผู้ติดต่อ') + inp('job', 'ชื่องาน')],
+  items: ['รายการและราคา', () => S.items.map((i, k) => `<div class="card">${head('รายการที่ ' + (k + 1), 'items', k, S.items.length)}${inp(`items.${k}.name`, 'ชื่อรายการ')}${area(`items.${k}.note`, 'รายละเอียด')}<div class="three">${n(`items.${k}.qty`, 'จำนวน')}${inp(`items.${k}.unit`, 'หน่วย')}${n(`items.${k}.price`, 'ราคาต่อหน่วย')}</div><p class="line" data-line="${k}"></p>${inp(`items.${k}.short`, 'ชื่อย่อบนสายวัด (ไม่ใส่ก็ได้)', { ph: i.name })}</div>`).join('') + btn('add items', 'เพิ่มรายการ')],
+  money: ['ส่วนลดและภาษี', () => n('discount', 'ส่วนลด (บาท)') + '<p class="err" id="derr" role="status"></p>' + flag('vat', 'คิดภาษีมูลค่าเพิ่ม 7%') + '<p class="hint">ราคาที่ใส่เป็นราคาก่อนภาษี ถ้าร้านไม่ได้จด VAT ให้เอาเครื่องหมายออก</p>' + n('wht', 'ลูกค้าหัก ณ ที่จ่าย (%) ใส่ 0 ถ้าไม่มี')],
+  pay: ['แบ่งจ่ายและบัญชี', () => S.pay.map((p, i) => `<div class="row">${inp(`pay.${i}.0`, 'งวด')}${n(`pay.${i}.1`, '%').replace('class=""', 'style="flex:0 0 76px"')}${btn(`del pay ${i}`, 'ลบ', 0, 'ลบงวด ' + esc(p[0]))}</div>`).join('') + '<p class="err" id="perr" role="status"></p>' + btn('add pay', 'เพิ่มงวด') + inp('bank.0', 'ธนาคารและเลขบัญชี') + inp('bank.1', 'ชื่อบัญชี')],
+  terms: ['เงื่อนไข', () => S.terms.map((_, i) => `<div class="row">${inp(`terms.${i}`, 'ข้อ ' + (i + 1))}${btn(`del terms ${i}`, 'ลบ', 0, 'ลบข้อ ' + (i + 1))}</div>`).join('') + btn('add terms', 'เพิ่มข้อ')],
+  seller: ['ร้านของเรา', () => who('seller', 'ชื่อร้านหรือบริษัท') + inp('seller.phone', 'เบอร์โทร', { t: 'tel' }) + inp('seller.email', 'อีเมล') + `<div class="row"><button type="button" data-act="pic" data-p="logo">${S.logo ? 'เปลี่ยนโลโก้' : 'ใส่โลโก้'}</button>${S.logo ? btn('nopic', 'เอาโลโก้ออก') : ''}</div>`],
+  look: ['สีและรูปแบบ', () => palettes(PALS, BASE, [['main','สายวัด'],['pop','เส้นแบ่ง']]) + flag('showTape', 'แสดงสายวัดราคา') + `<label>ปีที่แสดง<select data-era><option value="be" ${S.era === 'be' ? 'selected' : ''}>พ.ศ.</option><option value="ce" ${S.era === 'ce' ? 'selected' : ''}>ค.ศ.</option></select></label>` + inp('title', 'ชื่อเอกสาร') + Object.keys(HEAD).map(k => inp('headings.' + k, HEAD[k])).join('') + inp('sign.0', 'ช่องเซ็นซ้าย') + inp('sign.1', 'ช่องเซ็นขวา')],
+  file: FILE_SEC,
+};
+const NEW = { items: () => ({ name: 'รายการใหม่', short: '', note: '', qty: 1, unit: 'ชิ้น', price: 0 }), pay: () => ['งวดใหม่', Math.max(0, 100 - payAll())], terms: () => '' };
+const payAll = () => +S.pay.reduce((a, p) => a + p[1], 0).toFixed(4);
+const payMsg = () => S.pay.length && payAll() !== 100 ? `ตอนนี้ทุกงวดรวมได้ ${payAll()}% ไม่ใช่ 100%` : '';
+const offMsg = t => S.discount * 100 > t.sub ? 'ส่วนลดมากกว่าราคารวม' : '';
+const baht = v => (v / 100).toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: v % 100 ? 2 : 0 });
+function shown() {
+  const p = api.pages(), e = $('pages'); e.textContent = p ? p + ' หน้า' : '';
+  const t = api.sums(S); $('derr').textContent = offMsg(t); $('perr').textContent = payMsg();
+  panel.querySelectorAll('[data-line]').forEach(x => x.textContent = 'รวม ' + baht(t.lines[x.dataset.line]) + ' บาท');
+}
+const cfg = {
+  key: 'thira-templates:quotation', width: 900, photoMax: 500, pic: 'logo', base: BASE, pals: PALS, clean, fresh, secs: SECS, neu: NEW,
+  mine: d => Array.isArray(d.items) && !!d.seller,
+  label: () => [S.title, S.no, S.buyer.name].filter(Boolean).join('-'),
+  form() { const c = S.colors || BASE; $('cerr').textContent = ratio(c.main, '#1a201f') < 4.5 ? 'สีสายวัดเข้มไป ตัวเลขจะอ่านยาก' : ratio(c.pop, '#ffffff') < 4.5 ? 'สีเส้นแบ่งอ่อนไป เลขรายการจะอ่านยาก' : ''; },
+  shown, sized: () => shown(),
+  input(f, d) {
+    if (d.p === 'date') { const v = asDay(f.value); f.setAttribute('aria-invalid', !v); if (v) { mark('date'); S.date = v; push(); } return true; }
+    if (d.flag) { mark(); S[d.flag] = f.checked; push(); return true; }
+    if ('era' in d) { mark(); S.era = f.value; push(); return true; }
+    if (f.type === 'number' && f.value !== '') { const max = /^(pay|wht)/.test(d.p) ? 100 : d.p === 'days' ? 3650 : 1e9; if (+f.value > max) f.value = max; if (d.p === 'days') f.value = Math.round(f.value); }
+  },
+  blur(f, d) { if (d.p === 'date') { f.value = S.date; f.setAttribute('aria-invalid', false); } },
+  act(a) {
+    if (a !== 'new') return;
+    Object.assign(S, { no: after(S.no), date: today(), job: '', discount: 0, items: [NEW.items()], buyer: { name: '', address: '', tax: '', attn: '' } });
+    tip('ขึ้นใบใหม่แล้ว ดาวน์โหลดใบเดิมไว้หรือยัง กด "ย้อน" กลับไปได้'); setTimeout(() => jump('buyer.name'), 60);
+  },
+  bake: h => h.replace(/<title>[^<]*/, () => '<title>' + esc(S.title + ' ' + S.no)),
+  outs: {
+    pdf: () => print(1000, 'sheet'),
+    png: async () => { await png(1000, 'sheet', file('', 'ใบเสนอราคา')[0] + '.png', { crop: 794, of: '#qt' }); return 'ได้ภาพใบเสนอราคาแล้ว'; },
+    html: async () => { give(new Blob([page()], { type: 'text/html' }), file('', 'ใบเสนอราคา')[0] + '.html'); return 'ได้ไฟล์งานแล้ว'; },
+  },
+  warn() {
+    const same = (a, b) => JSON.stringify(a) === JSON.stringify(b), left = [], bad = [], D = SAMPLE;
+    if (S.seller.name === D.seller.name) left.push('ชื่อร้าน'); if (S.seller.phone === D.seller.phone) left.push('เบอร์โทร'); if (S.seller.email === D.seller.email) left.push('อีเมล');
+    if (S.seller.address === D.seller.address) left.push('ที่อยู่ร้าน'); if (S.buyer.name === D.buyer.name) left.push('ลูกค้า');
+    if (S.items.some(i => D.items.some(x => x.name === i.name && x.price === i.price))) left.push('รายการ'); if (S.bank[0] === D.bank[0]) left.push('เลขบัญชี');
+    for (const [k, t] of [['seller', 'ร้าน'], ['buyer', 'ลูกค้า']]) if (S[k].tax === D[k].tax) left.push('เลขผู้เสียภาษีของ' + t); else if (S[k].tax && S[k].tax.replace(/\D/g, '').length !== 13) bad.push(`เลขผู้เสียภาษีของ${t}ไม่ครบ 13 หลัก`);
+    if (!S.buyer.name) bad.push('ยังไม่มีชื่อลูกค้า'); if (!S.items.length) bad.push('ยังไม่มีรายการ');
+    else if (S.items.some(i => !i.price)) bad.push('มีรายการที่ราคาเป็น 0');
+    bad.push(payMsg(), offMsg(api.sums(S)));
+    return [left.length && 'ยังเป็นข้อมูลตัวอย่าง: ' + left.join(', '), ...bad].filter(Boolean).join('\n');
+  },
+};
+boot();
+}
+</script>
+</body>
+</html>

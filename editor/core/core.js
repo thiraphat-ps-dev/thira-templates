@@ -1,5 +1,5 @@
 /* ส่วนกลางของตัวแก้ไขทุกเทมเพลต: แต่ละตัวตั้งค่า cfg แล้วเรียก boot()
-   cfg: key, clean(x), fresh(), secs{}, neu{}, width, photoMax, form(), shown(api), input(f,d), act(a,p,i), blur(f,d), jump(p), stage(frame), settled(doc), outs{}, warn() */
+   cfg: key, clean(x), fresh(), secs{}, neu{}, width, photoMax, form(), shown(api), input(f,d), act(a,p,i), blur(f,d), jump(p), pic (คีย์ของรูป), label() (ชื่อไฟล์), stage(frame), settled(doc), outs{}, warn() */
 const $ = id => document.getElementById(id);
 const FONT = document.styleSheets[0].cssRules[0].style.getPropertyValue('src').match(/data:[^"')]+/)[0];
 const TPL = JSON.parse($('tpl').textContent).replace('%THIRA_' + 'SANS%', () => FONT);
@@ -108,7 +108,7 @@ panel.addEventListener('click', e => {
   if (a === 'del') at(p).splice(i, 1);
   if (a === 'up') { const l = at(p); [l[i - 1], l[i]] = [l[i], l[i - 1]]; }
   if (a === 'pal') S.colors = copy(cfg.pals[p][1]);
-  if (a === 'nopic') S.photo = '';
+  if (a === 'nopic') S[cfg.pic || 'photo'] = '';
   if (a === 'reset') { S = cfg.fresh(); tip('เริ่มใหม่แล้ว กด "ย้อน" ถ้าอยากได้งานเดิมคืน'); }
   cfg.act?.(a, p, i); form(); push();
   if (a === 'add') { const n = at(p).length - 1, f = panel.querySelector(`[data-p^="${p}.${n}."],[data-p="${p}.${n}"]`); f?.focus(); f?.select?.(); }
@@ -119,7 +119,7 @@ $('pic').addEventListener('change', async e => {
   try {
     const b = await createImageBitmap(f), k = Math.min(1, cfg.photoMax / Math.max(b.width, b.height)), c = document.createElement('canvas');
     c.width = Math.round(b.width * k); c.height = Math.round(b.height * k); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(b, 0, 0, c.width, c.height);
-    mark(); S.photo = c.toDataURL('image/jpeg', .85); cfg.gotPhoto?.(); form(); push();
+    mark(); S[cfg.pic || 'photo'] = c.toDataURL('image/jpeg', .85); cfg.gotPhoto?.(); form(); push();
   } catch { tip('เปิดรูปนี้ไม่ได้ ลองไฟล์ JPG หรือ PNG'); }
 });
 $('work').addEventListener('change', async e => {
@@ -134,7 +134,7 @@ function page() {
   return cfg.bake(TPL.replace(/\/\*DATA\*\/[\s\S]*?\/\*END\*\//, () => '/*DATA*/' + json + '/*END*/'));
 }
 function give(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
-const file = (t, alt) => [S.name.trim().replace(/[\\/:*?"<>|\s]+/g, '-').slice(0, 60) || alt, t];
+const file = (t, alt) => [(cfg.label ? cfg.label() : S.name).trim().replace(/[\\/:*?"<>|\s]+/g, '-').slice(0, 60) || alt, t];
 async function stageDoc(w, cls) {
   const f = document.createElement('iframe'); f.style.cssText = `position:fixed;left:-9999px;top:0;width:${w}px;height:900px;border:0`; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
   const ready = new Promise(r => f.addEventListener('load', r, { once: true })); f.srcdoc = page(); document.body.append(f); await ready;

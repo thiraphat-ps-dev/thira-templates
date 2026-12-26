@@ -183,9 +183,9 @@ function draw() {
   const line = (a, n, c = '', go = '') => `<dt class="${c}" ${go}>${a}</dt><dd class="${c}" ${go}>${n}</dd>`;
   $('sums').innerHTML = (t.off || t.vat ? line('รวมทุกรายการ', m(t.sub)) : '') + (t.off ? line('ส่วนลด', '−' + m(t.off), '', 'data-go="discount"') : '') + (t.off && t.vat ? line('หลังหักส่วนลด', m(t.base)) : '') + (q.vat ? line('ภาษีมูลค่าเพิ่ม 7%', m(t.vat), '', 'data-go="vat"') : '') + line('ยอดรวม', m(t.all) + ' บาท', 'all') + `<dd class="words">${words(t.all).replace(/บาท(?=.)(?!ถ้วน)/, 'บาท ').split(' ').map(w => `<span class="bit">${w}</span>`).join('')}</dd>` + (t.wht ? line(`หัก ณ ที่จ่าย ${q.wht}%`, '−' + m(t.wht), '', 'data-go="wht"') + line('<b>ยอดโอนหลังหัก</b>', `<b>${m(t.net)}</b>`) : '');
   $('pay').innerHTML = `<h2 data-p="headings.pay">${esc(h.pay)}</h2><p class="pay">${q.pay.map((p, i) => `<b data-go="pay.${i}.1">${p[1]}%</b><span data-p="pay.${i}.0">${phrase(p[0])}</span><span>${m(t.pay[i])}</span>`).join('')}</p>`;
-  $('bank').innerHTML = `<h2 data-p="headings.bank">${esc(h.bank)}</h2>${q.bank.map((b, i) => `<p data-p="bank.${i}">${phrase(b)}</p>`).join('')}`;
-  $('terms').innerHTML = `<h2 data-p="headings.terms">${esc(h.terms)}</h2><ol class="terms">${q.terms.map((b, i) => `<li><span data-p="terms.${i}">${phrase(b)}</span></li>`).join('')}</ol>`;
-  $('pay').hidden = !q.pay.length; $('bank').hidden = !q.bank.some(Boolean); $('terms').hidden = !q.terms.length;
+  $('bank').innerHTML = `<h2 data-p="headings.bank">${esc(h.bank)}</h2>${q.bank.map((b, i) => b && `<p data-p="bank.${i}">${phrase(b)}</p>`).join('')}`;
+  $('terms').innerHTML = `<h2 data-p="headings.terms">${esc(h.terms)}</h2><ol class="terms">${q.terms.map((b, i) => b && `<li><span data-p="terms.${i}">${phrase(b)}</span></li>`).join('')}</ol>`;
+  $('pay').hidden = !q.pay.length; $('bank').hidden = !q.bank.some(Boolean); $('terms').hidden = !q.terms.some(Boolean);
   $('sign').innerHTML = q.sign.map((s, i) => `<div><b data-p="sign.${i}">${esc(s)}</b><p>วันที่ ....... / ....... / .......</p></div>`).join('');
   $('note').textContent = q.note; $('note').hidden = !q.note;
   $('tape').querySelector('.logo')?.remove(); const logo = /^data:image\//.test(q.logo); $('mark').style.display = logo ? 'none' : '';
